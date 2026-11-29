@@ -1,4 +1,4 @@
-// StealthKeep backend v2.5.0 – วางใน Google Apps Script แล้ว Deploy เป็น Web app (Execute as: Me, Access: Anyone)
+// StealthKeep backend v2.6.0 – วางใน Google Apps Script แล้ว Deploy เป็น Web app (Execute as: Me, Access: Anyone)
 // บัญชีที่ Deploy สคริปต์นี้ ต้องเปิดโฟลเดอร์รูปได้ (เป็นเจ้าของ หรือถูกแชร์ให้)
 const TOKEN = 'เปลี่ยนเป็นรหัสลับของคุณ';
 const BK_FOLDER = 'StealthKeep Backups'; // โฟลเดอร์ใน Google Drive ที่เก็บไฟล์สำรอง (สร้างให้อัตโนมัติ)
@@ -145,13 +145,27 @@ function authorize() {
   Logger.log('✅ อนุญาตสิทธิ์สำเร็จ — ตอนนี้ Deploy เป็น New version ได้เลย');
 }
 
+// ---- ลิงค์ฮับ: ตรวจสถานะออนไลน์ของลิงก์ (ครั้งละไม่เกิน 12 ลิงก์) — ใช้เฉพาะ http/https ----
+function lhStatus(urls) {
+  const us = (Array.isArray(urls) ? urls : []).map(String).filter(u => /^https?:\/\/\S+$/i.test(u)).slice(0, 12);
+  let rs = null;
+  try { rs = UrlFetchApp.fetchAll(us.map(u => ({ url: u, muteHttpExceptions: true, followRedirects: true }))); } catch (x) { rs = null; }
+  return us.map((u, i) => {
+    try {
+      const r = rs ? rs[i] : UrlFetchApp.fetch(u, { muteHttpExceptions: true, followRedirects: true });
+      const c = r.getResponseCode();
+      return { u: u, online: c < 400, code: c };
+    } catch (x) { return { u: u, online: false }; }
+  });
+}
+
 function doGet(e) {
   const p = e.parameter;
   try {
     if (p.token !== TOKEN) return out({ ok: false, error: 'bad token' });
     if (p.action === 'bklist') return out({ ok: true, files: bkList() });
     if (p.action === 'bkget') return out({ ok: true, content: bkGet(String(p.id || '')) });
-    if (p.action === 'ver') return out({ ok: true, ver: '2.5.0', drive: 1 }); // แอปใช้เช็คว่า Deploy โค้ดใหม่แล้ว ก่อนส่งไฟล์สำรองขึ้น Drive
+    if (p.action === 'ver') return out({ ok: true, ver: '2.6.0', drive: 1, lh: 1 }); // แอปใช้เช็คว่า Deploy โค้ดใหม่แล้ว ก่อนส่งไฟล์สำรองขึ้น Drive
     if (p.action === 'folder') { // รายชื่อรูป + (ถ้าไม่ส่ง noimg=1) รูปแรกที่ต้องแสดงมาในรอบเดียว
       const files = list(p.id);
       if (!files.length) return out({ ok: true, files: files });
@@ -171,6 +185,7 @@ function doPost(e) {
     const b = JSON.parse(e.postData.contents);
     if (b.token !== TOKEN) return out({ ok: false, error: 'bad token' });
     if (b.action === 'drivebackup') return out(driveBackup(b));
+    if (b.action === 'lhstatus') return out({ ok: true, res: lhStatus(b.urls) });
     if (b.action) return out({ ok: false, error: 'unknown action' }); // กันคำสั่งที่ไม่รู้จักไปเขียนทับข้อมูลบนชีต
     writeBlob(String(b.blob || '')); // เก็บเฉพาะข้อมูลที่เข้ารหัสแล้ว
     return out({ ok: true });

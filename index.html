@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script src="linkhub/linkhub-config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#090D16;--card:#1E293B;--acc:#10B981;--cy:#06B6D4;--amb:#F59E0B;--vio:#8B5CF6;--t1:#F8FAFC;--t2:#94A3B8}
 html,body{height:100%;background:var(--bg);color:var(--t2);font-family:Sarabun,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -174,8 +174,6 @@ input,select,textarea{padding:.8rem 1.15rem;line-height:1.45}
 .shc:active{transform:scale(.96)}
 .shi{width:3.1rem;height:3.1rem;border-radius:50%;display:grid;place-items:center;font-size:1.45rem;background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
 .shc b{color:var(--t1);font-size:.82rem;line-height:1.15}
-.lhg{display:grid;gap:.6rem;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.lhg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lhc{position:relative}
 .jbar{height:6px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden}.jbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#06B6D4,#10B981);box-shadow:0 0 10px rgba(16,185,129,.5)}
 .jrow{display:flex;align-items:flex-start;gap:.6rem;padding:.45rem 0;border-top:1px dashed rgba(148,163,184,.14)}.jrow:first-of-type{border-top:0}
 .jin{flex:1;min-width:0}
@@ -191,8 +189,57 @@ input,select,textarea{padding:.8rem 1.15rem;line-height:1.45}
 .jdue:valid+.jdph{display:none}
 @keyframes swl{from{opacity:.3;transform:translateX(28px)}to{opacity:1;transform:none}}@keyframes swr{from{opacity:.3;transform:translateX(-28px)}to{opacity:1;transform:none}}
 #view.swl{animation:swl .22s ease-out}#view.swr{animation:swr .22s ease-out}
-.lhico{width:2.7rem;height:2.7rem;flex:none;border-radius:.8rem;background:#0d1320;border:1px solid rgba(148,163,184,.2);box-shadow:inset 0 0 14px rgba(6,182,212,.12);display:grid;place-items:center;font-size:1.4rem}
-.lhc.on .lhst{color:#10B981}.lhc.off .lhst{color:#F87171}
+body.lhon #view{background:#10151f}
+.lhx{--lsf:#192131;--lln:#27324a;--ltx:#e8edf6;--lmu:#8d9ab3;--lac:#5cc8f2;--lpin:#f2b441;--lok:#4cd68a;--lbad:#f0605d;margin:-1rem -1rem -2.5rem;padding:1.25rem 1rem 7rem;color:var(--ltx);font:400 16px/1.5 "IBM Plex Sans Thai",Sarabun,system-ui,sans-serif}
+.lhx *{box-sizing:border-box}
+.lhhd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.lhhd h1{font-size:20px;font-weight:600;margin:0;color:var(--ltx)}
+.lhhr{display:flex;align-items:center;gap:8px}.lhver{color:var(--lmu);font-size:12px}
+.lhrf{width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid var(--lln);background:var(--lsf);color:var(--lmu);border-radius:8px}
+.lhrf:hover{color:var(--ltx)}.lhrf.spin svg{animation:lhsp .8s linear infinite}@keyframes lhsp{to{transform:rotate(360deg)}}
+.lhx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#app #view .lhx input.lhsearch{width:100%;background:var(--lsf);border:1px solid var(--lln);border-radius:12px;padding:12px 14px;color:var(--ltx);font:inherit;line-height:1.5;min-height:0;-webkit-appearance:none;appearance:none}
+#app #view .lhx input.lhsearch:focus{outline:2px solid var(--lac);outline-offset:1px;border-color:var(--lln)}
+.lhchips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}.lhchips::-webkit-scrollbar{display:none}
+.lhchip{flex:none;background:none;border:1px solid var(--lln);border-radius:999px;padding:6px 14px;color:var(--lmu)}
+.lhchip.on{background:var(--lac);border-color:var(--lac);color:#08202b;font-weight:500}
+.lhh{font-size:14px;font-weight:500;color:var(--lmu);margin:22px 0 10px}
+.lhgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.lhgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.lhgrid{grid-template-columns:1fr}}
+.lhk{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--lsf);border:1px solid var(--lln);border-top:3px solid var(--lln);border-radius:12px;padding:14px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.lhk:hover{border-color:var(--lac);box-shadow:0 0 0 1px var(--lac),0 8px 24px #5cc8f21f;transform:translateY(-2px)}
+.lhk.on{border-top-color:var(--lok)}.lhk.off{border-top-color:var(--lbad)}
+.lhlink{position:absolute;inset:0;border-radius:12px;z-index:1}
+.lhtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.lhico{width:52px;height:52px;border-radius:12px;background:#0d1320;border:1px solid var(--lln);box-shadow:inset 0 0 14px #5cc8f21a;display:grid;place-items:center;font-size:26px}
+.lhbd{min-width:0}
+.lht{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ltx)}
+.lhs{color:var(--lmu);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:19px}
+.lhmeta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed var(--lln);font-size:12px;color:#66738d}
+.lhhost{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lhst{flex:none}.lhk.on .lhst{color:var(--lok)}.lhk.off .lhst{color:var(--lbad)}
+.lhtool{display:flex;gap:6px;position:relative;z-index:2}
+.lhtool button{width:32px;height:32px;border-radius:8px;border:1px solid var(--lln);background:#141b2a;color:var(--lmu);display:grid;place-items:center;padding:0}
+.lhtool button:hover{color:var(--ltx);border-color:var(--lmu)}
+.lhtool .pin.on{background:var(--lpin);border-color:var(--lpin);color:#2a1c00}
+.lhtool .cp.done{background:var(--lok);border-color:var(--lok);color:#06210f}
+.lhempty{color:var(--lmu);text-align:center;padding:40px 0}
+.lhimp{display:block;margin:28px auto 0;background:none;border:0;color:var(--lmu);font-size:13px;text-decoration:underline}
+#lhfab{position:fixed;right:1.1rem;bottom:calc(5.3rem + env(safe-area-inset-bottom) + var(--dkh,0px));width:56px;height:56px;border-radius:50%;border:0;background:#5cc8f2;color:#08202b;font-size:30px;line-height:1;box-shadow:0 6px 20px rgba(0,0,0,.53);z-index:31;display:grid;place-items:center}
+#lhfab.hidden{display:none}
+body.lhon #up{margin-bottom:3.8rem}
+.lhdlg{background:#192131;color:#e8edf6;border:1px solid #27324a;border-radius:18px;padding:20px;width:min(420px,92vw);max-height:92vh;overflow:auto;font:400 16px/1.5 "IBM Plex Sans Thai",Sarabun,system-ui,sans-serif}
+.lhdlg,.lhdlg *{box-sizing:border-box}.lhdlg{margin:auto}
+.lhdlg::backdrop{background:rgba(0,0,0,.67)}
+.lhdlg h1{font-size:20px;font-weight:600;margin:0 0 14px;color:#e8edf6}
+.lhf{display:grid;gap:4px;margin-bottom:12px;font-size:14px;color:#8d9ab3}
+.lhdlg .lhf input{background:#10151f;border:1px solid #27324a;border-radius:10px;padding:10px;color:#e8edf6;font:inherit}
+.lhdlg .lhf input:focus{outline:2px solid #5cc8f2;outline-offset:1px}
+.lhrow{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.lhbtn{border:1px solid #27324a;background:none;border-radius:10px;padding:9px 16px;color:#e8edf6}
+.lhbtn.pri{background:#5cc8f2;border-color:#5cc8f2;color:#08202b;font-weight:600}
+.lhbtn.del{color:#f0605d;margin-right:auto}
+.lhmsg{color:#f0605d;font-size:13px}
+@media (prefers-reduced-motion:reduce){.lhk{transition:none}}
 .nav{position:relative;z-index:6;align-items:flex-end}
 .nav a.mid{position:relative}
 .nav a.mid .mi{width:3.2rem;height:3.2rem;margin:-1.5rem auto .15rem;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(145deg,#34D399,#059669);box-shadow:0 0 0 4px var(--bg),0 6px 16px rgba(16,185,129,.45)}
@@ -252,9 +299,21 @@ input,select,textarea{padding:.8rem 1.15rem;line-height:1.45}
 <div id="lb" class="hidden fixed inset-0 z-40 bg-black/95 flex flex-col"></div>
 <div id="bkd" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,.7)"></div>
 <div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-24 z-50 glass px-4 py-2 text-white text-sm hidden"></div>
+<button id="lhfab" class="hidden" aria-label="เพิ่มระบบงาน">+</button>
+<dialog id="lhdlg" class="lhdlg"><div>
+  <h1 id="lhdt"></h1>
+  <label class="lhf">ชื่อระบบ<input id="lhf-title" autocomplete="off"></label>
+  <label class="lhf">คำอธิบายสั้น<input id="lhf-subtitle" autocomplete="off"></label>
+  <label class="lhf">ลิงก์ (URL)<input id="lhf-url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://"></label>
+  <label class="lhf">ไอคอน (อีโมจิ)<input id="lhf-icon" maxlength="4" autocomplete="off" placeholder="📁"></label>
+  <label class="lhf">หมวดหมู่<input id="lhf-category" list="lhcats" autocomplete="off" placeholder="เช่น การเงิน"></label>
+  <datalist id="lhcats"></datalist>
+  <div class="lhmsg" id="lhdmsg" role="alert"></div>
+  <div class="lhrow"><button type="button" class="lhbtn del" id="lhdel">ลบ</button><button type="button" class="lhbtn" id="lhcancel">ยกเลิก</button><button type="button" class="lhbtn pri" id="lhsave">บันทึก</button></div>
+</div></dialog>
 
 <script>
-const VER='2.26.0',$=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder();
+const VER='2.27.0',$=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b64=b=>{const u=new Uint8Array(b);let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(t)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -264,7 +323,7 @@ async function unseal(t,k){const o=JSON.parse(t);return JSON.parse(dec.decode(aw
 let meta=JSON.parse(localStorage.sk_meta||'null'),S,K,duress=false,tab='home',buf='',first=null,LB=null,idle,editing=null,deferred,RS=null,AT=null,ABUSY=0,ABC=0,ABD=20000,ABL='';
 const PLR={q:[],i:-1,n:0,sh:0,rp:0,yt:null,err:0,ply:0,k:'',busy:0,soft:0,url:'',slt:0,sk:0,cid:null,nid:null,nok:0,sub:'',nx:-1},DRP=new Map(),DRPG=new Map();let YTP=null;
 const IMG=new Map(),PEND=new Map(),MAXRAM=60,MAXDB=600,MAXAUD=40,CAP=500,WARMP=new Map(),WB=3,WW=2;let NOBATCH=0; // IMG = blob URL ของรูปในหน่วยความจำ, PEND = รูปที่กำลังโหลด, WARMP = รูปที่กำลังโหลดแบบชุดทั้งอัลบั้ม, WB = รูปต่อชุด, WW = จำนวนชุดพร้อมกัน, CAP = จำนวนรูปสูงสุดที่โหลดล่วงหน้าต่ออัลบั้ม
-const DEF=()=>({check:[],notes:[],alb:[],docs:[],pl:[],pls:[],arch:[],lbl:[],tpl:[],cats:{},acats:{},dcats:{},set:{auto:60,api:'',token:'',arch:30}});
+const DEF=()=>({check:[],notes:[],lh:[],alb:[],docs:[],pl:[],pls:[],arch:[],lbl:[],tpl:[],cats:{},acats:{},dcats:{},set:{auto:60,api:'',token:'',arch:30}});
 const decoy=()=>({...DEF(),check:[{id:1,at:Date.now()-72e5,t:'ซื้อของเข้าบ้าน',lv:'N',d:0}],notes:[{id:1,t:'รายการซื้อ',h:'นม ไข่ ขนมปัง',pin:0,cat:'ทั่วไป'}],docs:[{id:1,t:'ใบเสร็จค่าน้ำ',u:'https://example.com'}]});
 const save=async()=>{if(!duress&&K){localStorage.sk_data=await seal(S);autoQ()}};
 const log=()=>{};
@@ -367,12 +426,12 @@ async function autoPush(){clearTimeout(AT);AT=null;if(!abOn()||localStorage.sk_d
   catch(e){abSt('⚠️ เชื่อมต่อไม่ได้ — จะลองใหม่เมื่อมีการแก้ข้อมูลครั้งถัดไป')}finally{ABUSY=0}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&AT)autoPush();if(document.hidden&&S&&S.cpat&&PAT.pu.size){PAT.pu.clear();if(nLk!==null&&S.cpat[nLk]&&editing===null){nLk=null;R()}}});
 
-function enter(){first=null;PLR.soft=0;clearTimeout(PLR.slt);if(duress)plStop();S.arch||=[];S.jobs||=[];S.pl||=[];S.lbl||=[];S.tpl||=[];S.set.csz||=[];S.cats||={};S.acats||={};S.dcats||={};for(const d of S.docs){const c=d.cat||'ทั่วไป';if(S.dcats[c]===undefined)S.dcats[c]=dNext()}for(const a of S.alb){const c=dCat(a);if(S.acats[c]===undefined)S.acats[c]=aNext()}for(const n of S.notes){const c=dCat(n);if(S.cats[c]===undefined)S.cats[c]=nNext()}S.cpat||={};for(const k of Object.keys(S.cpat))if(!S.notes.some(n=>dCat(n)===k))delete S.cpat[k];S.set.arch??=30;if(!duress&&S.set.arch>0){const lim=Date.now()-S.set.arch*864e5,old=S.check.filter(c=>c.d&&c.dn&&c.dn<lim&&!c.j);if(old.length){S.arch.unshift(...old);S.check=S.check.filter(c=>!old.includes(c));save()}}$('#gate').classList.add('hidden');$('#app').classList.remove('hidden');const t=new URLSearchParams(location.search).get('tab');if(t&&TABS.some(x=>x[0]===t))tab=t;R();bump()}
+function enter(){first=null;PLR.soft=0;clearTimeout(PLR.slt);if(duress)plStop();S.arch||=[];S.jobs||=[];S.pl||=[];S.lbl||=[];S.tpl||=[];S.lh||=[];lhMigrate();S.set.csz||=[];S.cats||={};S.acats||={};S.dcats||={};for(const d of S.docs){const c=d.cat||'ทั่วไป';if(S.dcats[c]===undefined)S.dcats[c]=dNext()}for(const a of S.alb){const c=dCat(a);if(S.acats[c]===undefined)S.acats[c]=aNext()}for(const n of S.notes){const c=dCat(n);if(S.cats[c]===undefined)S.cats[c]=nNext()}S.cpat||={};for(const k of Object.keys(S.cpat))if(!S.notes.some(n=>dCat(n)===k))delete S.cpat[k];S.set.arch??=30;if(!duress&&S.set.arch>0){const lim=Date.now()-S.set.arch*864e5,old=S.check.filter(c=>c.d&&c.dn&&c.dn<lim&&!c.j);if(old.length){S.arch.unshift(...old);S.check=S.check.filter(c=>!old.includes(c));save()}}$('#gate').classList.add('hidden');$('#app').classList.remove('hidden');const t=new URLSearchParams(location.search).get('tab');if(t&&TABS.some(x=>x[0]===t))tab=t;R();bump()}
 function lock(){PAT.pu.clear();nPat=null;document.querySelectorAll('.ppov').forEach(x=>x.remove());bkClose();plStop();LBL=null;pEd=null;nLk=null;aLk=null;dLk=null;sLk=null;plG='ทั้งหมด';nClr=null;nOrd=0;if(AT)autoPush();lhReset();S=K=null;IMG.forEach(u=>URL.revokeObjectURL(u));IMG.clear();PEND.clear();NL.clear();RV.clear();EX.clear();ckF='todo';ckJ=null;jEd=null;jFoc=null;jAdd=null;aEd=null;ckEd=null;dEd=null;buf='';editing=null;LB=null;$('#lb').classList.add('hidden');$('#app').classList.add('hidden');$('#gate').classList.remove('hidden');$('#q').value='';gate('ใส่ PIN 6 หลัก');dots()}
 function bump(){clearTimeout(idle);const a=S&&S.set.auto;if(a>0)idle=setTimeout(()=>PLR.ply&&PLR.k==='dr'?softLock():lock(),a*1000)}
 ['click','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>S&&bump(),{passive:true}));
 $('#lock').onclick=lock;
-$('#rf').onclick=async()=>{const b=$('#rf');b.classList.add('spin');try{const r=await navigator.serviceWorker.getRegistration();r&&await r.update()}catch(e){}if(S){if(tab==='lh'&&!duress)await lhLoad(1);R();bump()}setTimeout(()=>{b.classList.remove('spin');toast('รีเฟรชแล้ว')},500)};
+$('#rf').onclick=async()=>{const b=$('#rf');b.classList.add('spin');try{const r=await navigator.serviceWorker.getRegistration();r&&await r.update()}catch(e){}if(S){if(tab==='lh'&&!duress)lhStatusRun(1);R();bump()}setTimeout(()=>{b.classList.remove('spin');toast('รีเฟรชแล้ว')},500)};
 gate(meta?'ใส่ PIN 6 หลัก':'ตั้ง PIN 6 หลักสำหรับห้องนิรภัย');
 
 /* ---------- Views ---------- */
@@ -560,10 +619,10 @@ set:()=>{const row=(l,a,d)=>`<div class="space-y-2"><button class="btn2 w-full" 
  return `<div class="krcap"><span>⚙️ ล็อคเกอร์ตั้งค่า</span><span>${SN.length} ช่อง</span></div><div class="krbank">${SN.map((x,i)=>krDoor(x[0],i,x[1],'slk',()=>DPAL[i])).join('')}</div>`}
 };
 function R(){$('#nav').innerHTML=NAV.map(([k,i,n,m])=>`<a href="#" data-go="${k}" class="${m?'mid ':''}${k===tab||(k==='home'&&SHORT.some(x=>x[0]===tab))?'on':''}">${m?`<div class="mi">${i}</div>`:`<div class="text-lg">${i}</div>`}${n}</a>`).join('');
-  const q=$('#q').value.trim().toLowerCase();
-  if(q){const hits=[...S.check.map(x=>['check','✅',x.t]),...(S.jobs||[]).filter(x=>!x.arch).map(x=>['check','📁',x.t]),...S.notes.filter(x=>!lkd(dCat(x))).map(x=>['notes','📝',x.t]),...S.alb.map(x=>['alb','🖼️',x.t]),...S.docs.map(x=>['docs','📄',x.t]),...S.pl.map(x=>['pl','🎵',x.t]),...S.lbl.map(x=>['img','🏷️',x.t||'']),...(duress?[]:lhItems).map(x=>['lh','🔗',x.title||''])].filter(h=>h[2].toLowerCase().includes(q));
+  const q=$('#q').value.trim().toLowerCase();$('#lhfab').classList.toggle('hidden',!(tab==='lh'&&!duress&&!q));document.body.classList.toggle('lhon',tab==='lh'&&!q);
+  if(q){const hits=[...S.check.map(x=>['check','✅',x.t]),...(S.jobs||[]).filter(x=>!x.arch).map(x=>['check','📁',x.t]),...S.notes.filter(x=>!lkd(dCat(x))).map(x=>['notes','📝',x.t]),...S.alb.map(x=>['alb','🖼️',x.t]),...S.docs.map(x=>['docs','📄',x.t]),...S.pl.map(x=>['pl','🎵',x.t]),...S.lbl.map(x=>['img','🏷️',x.t||'']),...lhList().map(x=>['lh','🔗',x.title||''])].filter(h=>h[2].toLowerCase().includes(q));
     $('#view').innerHTML=sec('ผลการค้นหา',hits.map(h=>`<a href="#" data-go="${h[0]}" class="block py-2 text-white break-words">${h[1]} ${esc(h[2])}</a>`).join('')||empty('ไม่พบรายการ'));return}
-  $('#view').innerHTML=V[tab]();hyd();if(tab==='check'){const ac=$('#view .chips .chip.on');if(ac&&ac.scrollIntoView)ac.scrollIntoView({inline:'center',block:'nearest'});if(swDir){const v=$('#view');v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add(swDir>0?'swl':'swr');swDir=0}}if(jFoc!==null){const f=$('#jin-'+jFoc);jFoc=null;if(f)f.focus()}if(tab==='img')lblHyd();if(krTop){krTop=0;$('#view').scrollTop=0}}
+  $('#view').innerHTML=V[tab]();hyd();if(tab==='check'){const ac=$('#view .chips .chip.on');if(ac&&ac.scrollIntoView)ac.scrollIntoView({inline:'center',block:'nearest'});if(swDir){const v=$('#view');v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add(swDir>0?'swl':'swr');swDir=0}}if(jFoc!==null){const f=$('#jin-'+jFoc);jFoc=null;if(f)f.focus()}if(tab==='img')lblHyd();if(tab==='lh'){const ac=$('#view .lhchip.on');if(ac&&ac.scrollIntoView)ac.scrollIntoView({inline:'center',block:'nearest'})}if(krTop){krTop=0;$('#view').scrollTop=0}}
 $('#q').oninput=R;
 
 /* ---------- Actions ---------- */
@@ -860,42 +919,81 @@ $('#view').addEventListener('click',ev=>{const t=ev.target.closest('[data-l]');i
 $('#view').addEventListener('input',ev=>{const t=ev.target.closest('[data-lin]');if(t&&LBL&&tab==='img')lblIn(t.dataset.lin,t)});
 try{const lf=()=>{LBC.clear();if(S&&tab==='img')lblDraw();else if(S&&tab==='alb')R()};document.fonts.addEventListener('loadingdone',lf);['400','700'].forEach(w=>document.fonts.load(w+' 24px Sarabun','ก'))}catch(e){}
 V.img=()=>{lblInit();return `<div class="flex items-center justify-between gap-2"><h2 class="text-white font-bold text-lg">🏷️ สร้างรูปฉลาก</h2><div class="flex gap-2"><button class="chip" data-l="undo">↶ เลิกทำ</button><button class="chip" data-l="reset">＋ ใหม่</button></div></div><div id="lbcfg" class="space-y-2"></div><div id="lbstg" class="lbsticky"></div><div id="lbp" class="glass p-4 space-y-3"></div><div class="grid grid-cols-3 gap-2"><button class="btn2 text-sm" style="padding:.6rem .3rem" data-l="share">📤 แชร์/พิมพ์</button><button class="btn2 text-sm" style="padding:.6rem .3rem" data-l="dl">⬇️ PNG</button><button class="btn text-sm" style="padding:.6rem .3rem" data-l="sv">💾 บันทึก</button></div><div id="lbsv"></div><div id="lbtp"></div>${lblSaved()}`};
-/* ---------- ลิงค์ฮับ (Link Hub v1.0.3) ---------- */
-const LH=window.LH_CONFIG||{API_URL:'',APP_TITLE:'ลิงค์ฮับ',VERSION:'1.0.3'},LHD=!LH.API_URL,LHSAMPLE=[{id:'a1',title:'สมุดโน้ต',subtitle:'Bank',url:'https://example.com',icon:'🖥️',category:'การเงิน'},{id:'a2',title:'แพลตฟอร์ม',subtitle:'shopee lazada',url:'https://example.com',icon:'💰',category:'ขายของ'},{id:'a3',title:'ทำจ่ายหนุ่ม',subtitle:'shopee lazada',url:'https://example.com',icon:'🧾',category:'ขายของ'},{id:'a4',title:'คำนวณค่าน้ำ',subtitle:'',url:'https://example.com',icon:'💧',category:'บริหาร'},{id:'a5',title:'ขอใบอนุญาตประกอบการ',subtitle:'',url:'https://example.com',icon:'📁',category:'บริหาร'}];
-let lhItems=[],lhCat='ทั้งหมด',lhEd=null,lhLd=0,lhBusy=0,lhSt={},lhPin=sessionStorage.lh_pin||'';
-const lhPins=new Set(JSON.parse(localStorage.lh_pins||'[]')),lhSame=(a,b)=>String(a)===String(b);
-function lhReset(){lhItems=[];lhCat='ทั้งหมด';lhEd=null;lhLd=0;lhBusy=0;lhSt={};lhPin='';sessionStorage.removeItem('lh_pin')}
-function lhDemo(){try{lhItems=JSON.parse(localStorage.lh_demo||'null')||LHSAMPLE}catch(e){lhItems=LHSAMPLE}lhLd=1}
-async function lhFetch(){try{const r=await fetch(LH.API_URL+'?action=list');lhItems=(await r.json()).data||[];localStorage.lh_cache=JSON.stringify(lhItems)}catch(e){try{lhItems=JSON.parse(localStorage.lh_cache||'[]')}catch(e2){lhItems=[]}toast('ออฟไลน์ แสดงข้อมูลล่าสุดที่เก็บไว้')}lhLd=1}
-async function lhLoad(quiet){if(duress)return;lhBusy=1;try{if(LHD)lhDemo();else await lhFetch()}finally{lhBusy=0}if(S&&tab==='lh'&&!quiet)R();lhStatus()}
-function lhStatus(){if(LHD||duress)return;for(const it of lhItems){if(!it.url)continue;fetch(LH.API_URL+'?action=status&url='+encodeURIComponent(it.url)).then(r=>r.json()).then(j=>{lhSt[it.id]=j.online?1:0;const c=document.querySelector(`[data-lh="${CSS.escape(String(it.id))}"]`);if(c){c.classList.remove('on','off');c.classList.add(j.online?'on':'off');const t=c.querySelector('.lhst');if(t)t.textContent=j.online?'ออนไลน์':'ไม่ตอบสนอง'}}).catch(()=>{})}}
-async function lhCall(action,item,id){
-  if(LHD){if(action==='add')lhItems.push({...item,id:Math.random().toString(36).slice(2,8)});if(action==='update')lhItems=lhItems.map(x=>lhSame(x.id,id)?{...x,...item}:x);if(action==='delete')lhItems=lhItems.filter(x=>!lhSame(x.id,id));localStorage.lh_demo=JSON.stringify(lhItems);return true}
-  if(!lhPin){lhPin=prompt('รหัสแอดมิน')||'';if(lhPin)sessionStorage.lh_pin=lhPin}
-  if(!lhPin)return false;
-  try{const r=await fetch(LH.API_URL,{method:'POST',body:JSON.stringify({action,item,id,pin:lhPin})}),j=await r.json();if(!j.ok){toast(j.error||'เกิดข้อผิดพลาด');lhPin='';sessionStorage.removeItem('lh_pin');return false}}catch(e){toast('เชื่อมต่อสคริปต์ไม่ได้');return false}
-  await lhFetch();return true}
-const lhColor=c=>DPAL[[...(c||'ทั่วไป')].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7)%DPAL.length],
-lhCard=it=>{const p=lhPins.has(it.id),st=lhSt[it.id],id=esc(it.id),c=lhColor(it.category);return card(c,`<div class="flex items-center gap-3"><a class="flex items-center gap-3 flex-1 min-w-0" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none"><div class="lhico">${esc(it.icon||'🔗')}</div><div class="flex-1 min-w-0"><b class="text-white block truncate leading-snug">${esc(it.title)}</b>${it.subtitle?`<div class="text-xs text-slate-400 truncate mt-0.5">${esc(it.subtitle)}</div>`:''}<div class="meta mt-1.5">${it.category?tg(esc(it.category),c):''}<span class="truncate">${esc(host(it.url))}</span><span class="lhst">${st===1?'ออนไลน์':st===0?'ไม่ตอบสนอง':''}</span></div></div></a>${pill(`<button class="${p?'on':''}" data-a="lhpin" data-i="${id}" aria-label="ปักหมุด">${p?IC.pinF:IC.pin}</button>`,ab('lhcopy',it.id,IC.copy),ab('lhedit',it.id,IC.edit))}</div>`,`lhc ${st===1?'on':st===0?'off':''}" data-lh="${id}`,1)};
+/* ---------- ลิงค์ฮับ (รวมระบบ Link Hub เดิมเข้ามาเก็บในห้องนิรภัย — v2.27) ---------- */
+let lhCat='ทั้งหมด',lhQ='',lhEd=null,lhSt={},lhNoSt=0,lhChk=0,lhBusy=0;
+const lhSame=(a,b)=>String(a)===String(b),lhList=()=>duress||!S?[]:(S.lh||(S.lh=[])),lhOk=u=>/^https?:\/\/\S+$/i.test(String(u||'')),
+LHSVG={pin:'<path d="M12 17v5M9 3h6l-1 7 3 3v2H7v-2l3-3z"/>',cp:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',ed:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',rf:'<path d="M21 12a9 9 0 11-3-6.7L21 8M21 3v5h-5"/>'},
+lhI=k=>`<svg viewBox="0 0 24 24">${LHSVG[k]}</svg>`;
+function lhId(extra){let n;do{n=uid()}while(S.lh.some(x=>x.id==n)||(extra||[]).some(x=>x.id==n));return n}
+function lhDlgClose(){const d=$('#lhdlg');try{if(d&&d.open)d.close()}catch(e){}}
+function lhReset(){lhCat='ทั้งหมด';lhQ='';lhEd=null;lhSt={};lhNoSt=0;lhChk=0;lhBusy=0;lhDlgClose();const f=$('#lhfab');if(f)f.classList.add('hidden');document.body.classList.remove('lhon');sessionStorage.removeItem('lh_pin')}
+// ย้ายข้อมูลลิงค์ฮับที่เคยเก็บในเบราว์เซอร์ (v2.19–v2.26) เข้าห้องนิรภัย — ลบของเก่าเมื่อบันทึกสำเร็จแล้วเท่านั้น
+function lhMigrate(){if(duress||S.lhm)return;S.lhm=1;let src=[],pins=new Set();
+  try{src=JSON.parse(localStorage.lh_demo||'null')||JSON.parse(localStorage.lh_cache||'null')||[]}catch(e){}
+  try{pins=new Set(JSON.parse(localStorage.lh_pins||'[]').map(String))}catch(e){}
+  if(!Array.isArray(src))src=[];let n=0;
+  if(!S.lh.length){const out=[];for(const x of src){if(!x||!lhOk(x.url))continue;out.push({id:lhId(out),title:String(x.title||x.url),subtitle:String(x.subtitle||''),url:String(x.url),icon:String(x.icon||''),category:String(x.category||''),pin:pins.has(String(x.id))?1:0})}S.lh=out;n=out.length}
+  save().then(()=>{['lh_demo','lh_cache','lh_pins'].forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('lh_pin');if(n)toast('ย้ายลิงค์ฮับ '+n+' รายการเข้าห้องนิรภัยแล้ว')}).catch(()=>{})}
+// สถานะออนไลน์: ถามผ่าน Apps Script ของ StealthKeep (ต้องตั้ง URL/Token และใช้ Code.gs v2.6.0) — ไม่ตั้ง = ไม่แสดงสถานะ
+function lhApply(it){const st=lhSt[it.id],c=document.querySelector(`[data-lh="${CSS.escape(String(it.id))}"]`);if(!c)return;c.classList.remove('on','off');if(st===1||st===0)c.classList.add(st?'on':'off');const t=c.querySelector('.lhst');if(t)t.textContent=st===1?'ออนไลน์':st===0?'ไม่ตอบสนอง':''}
+async function lhStatusRun(force,loud){
+  if(duress||!S)return;
+  if(!S.set.api||!S.set.token){if(loud)toast('ตั้ง URL/Token ที่ ตั้งค่า → Google Sheets Backend เพื่อดูสถานะออนไลน์');return}
+  if(lhBusy||(!force&&(lhNoSt||Date.now()-lhChk<60000)))return;
+  const items=lhList().filter(x=>lhOk(x.url));if(!items.length)return;
+  lhBusy=1;lhChk=Date.now();lhNoSt=0;
+  try{for(let i=0;i<items.length;i+=10){const part=items.slice(i,i+10);
+      const r=await(await fetch(S.set.api,{method:'POST',body:JSON.stringify({token:S.set.token,action:'lhstatus',urls:part.map(x=>x.url)})})).json();
+      if(!S)break;
+      if(!r.ok){lhNoSt=1;if(loud)toast(/unknown action/i.test(r.error||'')?'Code.gs เป็นเวอร์ชันเก่า — วาง v2.6.0 แล้ว Deploy → New version เพื่อดูสถานะออนไลน์':/bad token/i.test(r.error||'')?'Token ไม่ตรงกับที่ตั้งไว้ในสคริปต์':'ตรวจสถานะไม่สำเร็จ');break}
+      part.forEach(it=>{const y=(r.res||[]).find(z=>z.u===it.url);if(y){lhSt[it.id]=y.online?1:0;if(tab==='lh')lhApply(it)}})}
+  }catch(e){lhNoSt=1;if(loud)toast('เชื่อมต่อสคริปต์ไม่ได้')}
+  finally{lhBusy=0}}
+const lhCard=it=>{const id=esc(it.id),st=lhSt[it.id],u=lhOk(it.url)?it.url:'#';
+  return `<div class="lhk ${st===1?'on':st===0?'off':''}" data-lh="${id}"><a class="lhlink" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.title)}"></a><div class="lhtop"><div class="lhico">${esc(it.icon||'🔗')}</div><span class="lhtool"><button class="pin ${it.pin?'on':''}" data-a="lhpin" data-i="${id}" aria-label="ปักหมุด" title="ปักหมุด">${lhI('pin')}</button><button class="cp" data-a="lhcopy" data-i="${id}" aria-label="คัดลอก URL" title="คัดลอก URL">${lhI('cp')}</button><button data-a="lhedit" data-i="${id}" aria-label="แก้ไข" title="แก้ไข">${lhI('ed')}</button></span></div><div class="lhbd"><div class="lht">${esc(it.title)}</div><div class="lhs">${esc(it.subtitle||'')}</div><div class="lhmeta"><span class="lhhost">${esc(host(it.url))}</span><span class="lhst">${st===1?'ออนไลน์':st===0?'ไม่ตอบสนอง':''}</span></div></div></div>`};
 function lhBody(){
-  const cats=['ทั้งหมด',...new Set(lhItems.map(i=>i.category).filter(Boolean))];if(!cats.includes(lhCat))lhCat='ทั้งหมด';
-  const f=lhItems.filter(i=>lhCat==='ทั้งหมด'||i.category===lhCat),pn=f.filter(i=>lhPins.has(i.id)),rs=f.filter(i=>!lhPins.has(i.id));
-  return `<div class="chips">${cats.map(c=>chip(c===lhCat,'lhcat',c,c)).join('')}</div>`+(!f.length?empty('ยังไม่มีระบบงาน — กด “+ เพิ่มระบบงาน”'):(pn.length?`<h3 class="text-sm text-slate-400 mt-3 mb-2">📌 ปักหมุด</h3><div class="lhg">${pn.map(lhCard).join('')}</div>`:'')+(rs.length?`<h3 class="text-sm text-slate-400 mt-3 mb-2">${pn.length?'ระบบอื่นๆ':'ทุกระบบ'}</h3><div class="lhg">${rs.map(lhCard).join('')}</div>`:''))}
+  const all=lhList(),cats=['ทั้งหมด',...new Set(all.map(i=>i.category).filter(Boolean))];if(!cats.includes(lhCat))lhCat='ทั้งหมด';
+  const q=lhQ.trim().toLowerCase(),f=all.filter(i=>(lhCat==='ทั้งหมด'||i.category===lhCat)&&((i.title||'')+' '+(i.subtitle||'')+' '+(i.category||'')).toLowerCase().includes(q)),pn=f.filter(i=>i.pin),rs=f.filter(i=>!i.pin);
+  return `<div class="lhchips">${cats.map(c=>`<button class="lhchip ${c===lhCat?'on':''}" data-a="lhcat" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`+(!f.length?`<div class="lhempty">ไม่พบระบบงาน ลองค้นด้วยคำอื่น หรือกด + เพื่อเพิ่ม</div>`:(pn.length?`<h2 class="lhh">ปักหมุด</h2><div class="lhgrid">${pn.map(lhCard).join('')}</div>`:'')+(rs.length?`<h2 class="lhh">${pn.length?'ระบบอื่นๆ':'ทุกระบบ'}</h2><div class="lhgrid">${rs.map(lhCard).join('')}</div>`:''))}
 V.lh=()=>{
-  const cap=`<div class="krcap"><span>🔗 ${esc(LH.APP_TITLE||'ลิงค์ฮับ')}</span><span>v${esc(LH.VERSION||'')}${LHD?' · โหมดทดลอง':''}</span></div>`;
-  if(duress)return cap+empty('ยังไม่มีระบบงาน');
-  if(lhEd!==null){const it=lhEd?(lhItems.find(x=>lhSame(x.id,lhEd))||{}):{},cs=[...new Set(lhItems.map(i=>i.category).filter(Boolean))];
-    return secx(it.id?'แก้ไขระบบงาน':'เพิ่มระบบงาน','lhcancel',fld('ชื่อระบบ',`<input id="lht" autocomplete="off" value="${esc(it.title||'')}">`)+fld('คำอธิบายสั้น',`<input id="lhs" autocomplete="off" value="${esc(it.subtitle||'')}">`)+fld('ลิงก์ (URL)',`<input id="lhu" inputmode="url" autocomplete="off" placeholder="https://" value="${esc(it.url||'')}">`)+fld('ไอคอน (อีโมจิ)',`<input id="lhi" maxlength="4" autocomplete="off" placeholder="📁" value="${esc(it.icon||'')}">`)+fld('หมวดหมู่',`<input id="lhc" list="lhcats" autocomplete="off" placeholder="เช่น การเงิน" value="${esc(it.category||'')}"><datalist id="lhcats">${cs.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`)+`<button class="btn w-full" data-a="lhsave">💾 บันทึก</button>`+(it.id?`<button class="btn2 w-full dngb" data-a="lhdel">🗑️ ลบ</button>`:''))}
-  if(!lhLd&&!lhBusy){if(LHD)lhDemo();else lhLoad()}
-  return cap+`<button class="btn w-full" data-a="lhnew">+ เพิ่มระบบงาน</button><div id="lhbody">${lhLd?lhBody():empty('กำลังโหลด…')}</div>`};
+  const head=`<div class="lhhd"><h1>เลือกระบบงาน</h1><div class="lhhr"><span class="lhver">🔒 เก็บในห้องนิรภัย</span><button class="lhrf" data-a="lhrf" aria-label="รีเฟรชข้อมูล">${lhI('rf')}</button></div></div>`;
+  if(duress)return `<div class="lhx">${head}<div class="lhempty">ไม่พบระบบงาน</div></div>`;
+  lhStatusRun();
+  return `<div class="lhx">${head}<input class="lhsearch" id="lhq" type="search" placeholder="ค้นหาระบบงาน…" autocomplete="off" value="${esc(lhQ)}"><div id="lhbody">${lhBody()}</div><button class="lhimp" data-a="lhimp">⬇️ นำเข้าจาก Link Hub เดิม</button></div>`};
+function lhOpen(id){
+  if(duress||!S)return;const it=id?lhList().find(x=>lhSame(x.id,id)):null;if(id&&!it)return;lhEd=it?it.id:null;
+  $('#lhdt').textContent=it?'แก้ไขระบบงาน':'เพิ่มระบบงาน';
+  for(const k of ['title','subtitle','url','icon','category'])$('#lhf-'+k).value=it?(it[k]||''):'';
+  $('#lhcats').innerHTML=[...new Set(lhList().map(i=>i.category).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('');
+  $('#lhdel').style.display=it?'':'none';$('#lhdmsg').textContent='';$('#lhdlg').showModal()}
+async function lhSaveDlg(){
+  if(duress||!S)return;const v=k=>$('#lhf-'+k).value.trim(),title=v('title');let url=v('url');
+  if(url&&!/^[a-z][a-z0-9+.-]*:/i.test(url)&&/^[^\s\/]+\.[^\s]+$/.test(url))url='https://'+url;
+  if(!title||!lhOk(url)){$('#lhdmsg').textContent='ใส่ชื่อระบบ และลิงก์ที่ขึ้นต้นด้วย https://';return}
+  const f={title,subtitle:v('subtitle'),url,icon:v('icon'),category:v('category')};
+  if(lhEd!==null){const it=lhList().find(x=>lhSame(x.id,lhEd));if(!it){lhDlgClose();return}Object.assign(it,f)}else lhList().push({id:lhId(),...f,pin:0});
+  await save();lhEd=null;lhDlgClose();toast('บันทึกแล้ว');R();lhStatusRun(1)}
+async function lhDelDlg(){
+  const it=lhEd!==null?lhList().find(x=>lhSame(x.id,lhEd)):null;if(!it||!confirm('ลบ “'+it.title+'” ?'))return;
+  S.lh=S.lh.filter(x=>x!==it);await save();lhEd=null;lhDlgClose();toast('ลบแล้ว');R()}
+$('#lhfab').onclick=()=>lhOpen();$('#lhcancel').onclick=lhDlgClose;$('#lhsave').onclick=lhSaveDlg;$('#lhdel').onclick=lhDelDlg;
+$('#lhdlg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();lhSaveDlg()}});
+$('#view').addEventListener('input',ev=>{if(ev.target.id!=='lhq'||tab!=='lh')return;lhQ=ev.target.value;const b=$('#lhbody');if(b)b.innerHTML=lhBody()});
 Object.assign(A,{
- lhnew:()=>{if(duress)return 1;lhEd=0},lhcancel:()=>{lhEd=null},lhedit:i=>{if(duress)return 1;lhEd=String(i)},lhcat:(i,e)=>{lhCat=e.dataset.c},
- lhpin:i=>{if(duress)return 1;const it=lhItems.find(x=>lhSame(x.id,i));if(!it)return 1;lhPins.has(it.id)?lhPins.delete(it.id):lhPins.add(it.id);localStorage.lh_pins=JSON.stringify([...lhPins])},
- lhcopy:async i=>{const it=lhItems.find(x=>lhSame(x.id,i));if(!it)return 1;let ok=false;try{await navigator.clipboard.writeText(it.url);ok=true}catch(e){const t=document.createElement('textarea');t.value=it.url;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e2){}t.remove()}toast(ok?'คัดลอก URL แล้ว':'คัดลอกไม่สำเร็จ');return 1},
- lhsave:async()=>{if(duress)return 1;const title=val('#lht'),url=val('#lhu');if(!title||!/^https?:\/\//i.test(url))return toast('ใส่ชื่อระบบและลิงก์ที่ขึ้นต้นด้วย https://')||1;
-  const item={title,subtitle:val('#lhs'),url,icon:val('#lhi'),category:val('#lhc')};if(lhEd)item.pinned=false;
-  if(!await lhCall(lhEd?'update':'add',item,lhEd||undefined))return 1;lhEd=null;toast('บันทึกแล้ว');lhStatus()},
- lhdel:async()=>{const it=lhItems.find(x=>lhSame(x.id,lhEd));if(!it||!confirm('ลบ “'+it.title+'” ?'))return 1;if(!await lhCall('delete',null,it.id))return 1;lhPins.delete(it.id);localStorage.lh_pins=JSON.stringify([...lhPins]);lhEd=null;toast('ลบแล้ว')}
+ lhcat:(i,e)=>{lhCat=e.dataset.c},
+ lhedit:i=>{lhOpen(i);return 1},
+ lhpin:i=>{if(duress)return 1;const it=lhList().find(x=>lhSame(x.id,i));if(!it)return 1;it.pin=it.pin?0:1},
+ lhcopy:async(i,el)=>{const it=lhList().find(x=>lhSame(x.id,i));if(!it)return 1;let ok=false;try{await navigator.clipboard.writeText(it.url);ok=true}catch(e){const t=document.createElement('textarea');t.value=it.url;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e2){}t.remove()}
+   if(ok&&el){el.classList.add('done');setTimeout(()=>el.classList.remove('done'),1200)}toast(ok?'คัดลอก URL แล้ว':'คัดลอกไม่สำเร็จ');return 1},
+ lhrf:(i,el)=>{if(duress)return 1;if(!S.set.api||!S.set.token){toast('ข้อมูลลิงค์ฮับเก็บในห้องนิรภัยอยู่แล้ว • ตั้ง URL/Token ที่ ตั้งค่า → Google Sheets Backend เพื่อดูสถานะออนไลน์');return 1}
+   el.classList.add('spin');lhStatusRun(1,1).then(()=>{const b=document.querySelector('.lhrf');if(b)b.classList.remove('spin')});return 1},
+ lhimp:async()=>{if(duress)return 1;
+   const u=(prompt('วาง URL ของ Link Hub เดิม (Apps Script ที่ลงท้ายด้วย /exec)\nระบบจะดึงรายการระบบงานมาเก็บในห้องนิรภัย (ไม่แก้ไข/ไม่ลบข้อมูลที่ Link Hub เดิม)')||'').trim();if(!u)return 1;
+   if(!/^https:\/\/script\.google(usercontent)?\.com\//i.test(u))return toast('ใส่ URL ที่ขึ้นต้นด้วย https://script.google.com/')||1;
+   let list;try{const r=await(await fetch(u+(u.includes('?')?'&':'?')+'action=list')).json();list=r.data}catch(e){return toast('เชื่อมต่อ Link Hub เดิมไม่ได้')||1}
+   if(!Array.isArray(list))return toast('ไม่พบรายการระบบงานใน URL นี้')||1;
+   const out=[],have=lhList();for(const x of list){if(!x||!lhOk(x.url)||!x.title)continue;if(have.some(h=>h.url===String(x.url)&&h.title===String(x.title))||out.some(h=>h.url===String(x.url)&&h.title===String(x.title)))continue;out.push({id:lhId(out),title:String(x.title),subtitle:String(x.subtitle||''),url:String(x.url),icon:String(x.icon||''),category:String(x.category||''),pin:0})}
+   have.push(...out);toast(out.length?'นำเข้า '+out.length+' รายการแล้ว':'ไม่มีรายการใหม่ให้นำเข้า');if(out.length)lhStatusRun(1)}
 });
 Object.assign(A,{
  lbopen:i=>{const l=by('lbl',i);if(!l)return 1;LBL={...lblDef(),w:l.w,h:l.h,dpi:l.dpi,mono:l.mono,els:JSON.parse(JSON.stringify(l.d)),cat:l.cat,name:l.t,id:l.id};LBL.sel=LBL.els.length?LBL.els[LBL.els.length-1].id:null;lblSnapNow();tab='img'},
@@ -905,7 +1003,7 @@ Object.assign(A,{
  lbdel:i=>{if(confirm('ลบฉลากนี้?')){rm('lbl',i);LBC.clear();if(LBL&&LBL.id==i)LBL.id=0}}});
 
 $('#view').addEventListener('scroll',()=>$('#up').classList.toggle('show',$('#view').scrollTop>300),{passive:true});$('#up').onclick=()=>$('#view').scrollTo({top:0,behavior:'smooth'});
-document.addEventListener('click',e=>{const sc=e.target.closest('[data-sc]');if(sc){const t=document.getElementById(sc.dataset.sc);t&&t.scrollIntoView({behavior:'smooth',block:'start'});return}const g=e.target.closest('[data-go]');if(g){e.preventDefault();tab=g.dataset.go;lhEd=null;editing=null;nLk=null;nOrd=0;nClr=null;plG='ทั้งหมด';sLk=null;aEd=null;aLk=null;aOrd=0;aClr=null;ckEd=null;jEd=null;dEd=null;dLk=null;dOrd=0;dClr=null;pEd=null;plF=null;plSel=null;$('#q').value='';R();return}
+document.addEventListener('click',e=>{const sc=e.target.closest('[data-sc]');if(sc){const t=document.getElementById(sc.dataset.sc);t&&t.scrollIntoView({behavior:'smooth',block:'start'});return}const g=e.target.closest('[data-go]');if(g){e.preventDefault();tab=g.dataset.go;editing=null;nLk=null;nOrd=0;nClr=null;plG='ทั้งหมด';sLk=null;aEd=null;aLk=null;aOrd=0;aClr=null;ckEd=null;jEd=null;dEd=null;dLk=null;dOrd=0;dClr=null;pEd=null;plF=null;plSel=null;$('#q').value='';R();return}
   const el=e.target.closest('[data-a]');if(el&&el.type!=='checkbox'&&S)run(el)});
 
 document.addEventListener('mousedown',e=>{if(e.target.closest('.tb'))e.preventDefault()});
@@ -928,13 +1026,13 @@ function plSrc(u){let x;try{x=new URL(u)}catch(e){return{k:'x'}}const h=x.hostna
 const PLT={yt:['YOUTUBE','#EF4444'],ytl:['YT PLAYLIST','#EF4444'],sp:['SPOTIFY','#1DB954'],sc:['SOUNDCLOUD','#FF7A00'],dr:['MP3 • DRIVE','#38BDF8'],drf:['โฟลเดอร์ DRIVE','#38BDF8'],x:['LINK','#94A3B8']};
 const tfmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function ytLoad(){return YTP||(YTP=new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok();const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{YTP=null;no(new Error('โหลดเพลเยอร์ YouTube ไม่ได้ — ต้องต่ออินเทอร์เน็ต'))};window.onYouTubeIframeAPIReady=ok;document.head.appendChild(s)}))}
-function dockUp(){const d=$('#dock');requestAnimationFrame(()=>{$('#up').style.bottom=`calc(5rem + env(safe-area-inset-bottom) + ${d.classList.contains('hidden')?0:d.offsetHeight}px)`})}
+function dockUp(){const d=$('#dock');requestAnimationFrame(()=>{document.documentElement.style.setProperty('--dkh',(d.classList.contains('hidden')?0:d.offsetHeight)+'px');$('#up').style.bottom=`calc(5rem + env(safe-area-inset-bottom) + ${d.classList.contains('hidden')?0:d.offsetHeight}px)`})}
 function plBtn(){const ctl=PLR.k==='yt'||PLR.k==='ytl'||PLR.k==='dr';$('#dkp').style.visibility=ctl?'':'hidden';$('#dkp').textContent=PLR.ply?'⏸':'▶';$('#dksh').classList.toggle('on',!!PLR.sh);$('#dkrp').classList.toggle('on',PLR.rp>0);$('#dkrp').textContent=PLR.rp===2?'🔂':'🔁'}
 function plKill(){try{PLR.yt&&PLR.yt.destroy&&PLR.yt.destroy()}catch(e){}PLR.yt=null;$('#dkv').innerHTML=''}
 function plAud(){const a=$('#dka');try{a.pause()}catch(e){}a.removeAttribute('src');try{a.load()}catch(e){}if(PLR.url){URL.revokeObjectURL(PLR.url);PLR.url=''}if('mediaSession'in navigator){try{navigator.mediaSession.metadata=null}catch(e){}}}
 function plStop(){PLR.n++;PLR.busy=0;PLR.soft=0;clearTimeout(PLR.slt);plKill();plAud();PLR.q=[];PLR.i=-1;PLR.ply=0;PLR.k='';PLR.err=0;PLR.cid=PLR.nid=null;PLR.nok=0;PLR.nx=-1;DRPG.clear();$('#dkld').style.display='none';$('#dock').classList.add('hidden');$('#dock').classList.remove('aud');dockUp()}
 function softLock(){ // กำลังเล่นเพลง MP3: ซ่อนแอปและขอ PIN แต่ไม่ตัดเพลง (ล็อกจริงเมื่อเพลงหยุด)
-  PLR.soft=1;if(AT)autoPush();RV.clear();EX.clear();buf='';editing=null;aEd=null;ckEd=null;dEd=null;pEd=null;plF=null;plSel=null;LB=null;$('#lb').classList.add('hidden');$('#app').classList.add('hidden');$('#gate').classList.remove('hidden');$('#q').value='';gate('ใส่ PIN 6 หลัก');dots()}
+  PLR.soft=1;lhDlgClose();$('#lhfab').classList.add('hidden');if(AT)autoPush();RV.clear();EX.clear();buf='';editing=null;aEd=null;ckEd=null;dEd=null;pEd=null;plF=null;plSel=null;LB=null;$('#lb').classList.add('hidden');$('#app').classList.add('hidden');$('#gate').classList.remove('hidden');$('#q').value='';gate('ใส่ PIN 6 หลัก');dots()}
 function plSoftChk(){if(!PLR.soft)return;clearTimeout(PLR.slt);PLR.slt=setTimeout(()=>{if(PLR.soft&&!PLR.ply&&!PLR.busy)lock()},4000)}
 function plState(e){const s=e.data;if(s===1){PLR.ply=1;PLR.err=0;plBtn()}else if(s===2){PLR.ply=0;plBtn()}else if(s===0){PLR.ply=0;plBtn();
     if(PLR.k==='ytl'){try{const p=e.target,l=p.getPlaylist();if(l&&p.getPlaylistIndex()<l.length-1)return}catch(x){}}plAdv(1,1)}}
