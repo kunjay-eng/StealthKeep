@@ -223,7 +223,6 @@ body.lhon #view{background:#10151f}
 .lhtool .pin.on{background:var(--lpin);border-color:var(--lpin);color:#2a1c00}
 .lhtool .cp.done{background:var(--lok);border-color:var(--lok);color:#06210f}
 .lhempty{color:var(--lmu);text-align:center;padding:40px 0}
-.lhimp{display:block;margin:28px auto 0;background:none;border:0;color:var(--lmu);font-size:13px;text-decoration:underline}
 #lhfab{position:fixed;right:1.1rem;bottom:calc(5.3rem + env(safe-area-inset-bottom) + var(--dkh,0px));width:56px;height:56px;border-radius:50%;border:0;background:#5cc8f2;color:#08202b;font-size:30px;line-height:1;box-shadow:0 6px 20px rgba(0,0,0,.53);z-index:31;display:grid;place-items:center}
 #lhfab.hidden{display:none}
 body.lhon #up{margin-bottom:3.8rem}
@@ -313,7 +312,7 @@ body.lhon #up{margin-bottom:3.8rem}
 </div></dialog>
 
 <script>
-const VER='2.27.1',$=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder();
+const VER='2.27.2',$=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b64=b=>{const u=new Uint8Array(b);let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(t)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -959,7 +958,7 @@ V.lh=()=>{
   const head=`<div class="lhhd"><h1>เลือกระบบงาน</h1><div class="lhhr"><span class="lhver">🔒 เก็บในห้องนิรภัย</span><button class="lhrf" data-a="lhrf" aria-label="รีเฟรชข้อมูล">${lhI('rf')}</button></div></div>`;
   if(duress)return `<div class="lhx">${head}<div class="lhempty">ไม่พบระบบงาน</div></div>`;
   lhStatusRun();
-  return `<div class="lhx">${head}<input class="lhsearch" id="lhq" type="search" placeholder="ค้นหาระบบงาน…" autocomplete="off" value="${esc(lhQ)}"><div id="lhbody">${lhBody()}</div><button class="lhimp" data-a="lhimp">⬇️ นำเข้าจาก Link Hub เดิม</button></div>`};
+  return `<div class="lhx">${head}<input class="lhsearch" id="lhq" type="search" placeholder="ค้นหาระบบงาน…" autocomplete="off" value="${esc(lhQ)}"><div id="lhbody">${lhBody()}</div></div>`};
 function lhOpen(id){
   if(duress||!S)return;const it=id?lhList().find(x=>lhSame(x.id,id)):null;if(id&&!it)return;lhEd=it?it.id:null;
   $('#lhdt').textContent=it?'แก้ไขระบบงาน':'เพิ่มระบบงาน';
@@ -986,14 +985,7 @@ Object.assign(A,{
  lhcopy:async(i,el)=>{const it=lhList().find(x=>lhSame(x.id,i));if(!it)return 1;let ok=false;try{await navigator.clipboard.writeText(it.url);ok=true}catch(e){const t=document.createElement('textarea');t.value=it.url;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e2){}t.remove()}
    if(ok&&el){el.classList.add('done');setTimeout(()=>el.classList.remove('done'),1200)}toast(ok?'คัดลอก URL แล้ว':'คัดลอกไม่สำเร็จ');return 1},
  lhrf:(i,el)=>{if(duress)return 1;if(!S.set.api||!S.set.token){toast('ข้อมูลลิงค์ฮับเก็บในห้องนิรภัยอยู่แล้ว • ตั้ง URL/Token ที่ ตั้งค่า → Google Sheets Backend เพื่อดูสถานะออนไลน์');return 1}
-   el.classList.add('spin');lhStatusRun(1,1).then(()=>{const b=document.querySelector('.lhrf');if(b)b.classList.remove('spin')});return 1},
- lhimp:async()=>{if(duress)return 1;
-   const u=(prompt('วาง URL ของ Link Hub เดิม (Apps Script ที่ลงท้ายด้วย /exec)\nระบบจะดึงรายการระบบงานมาเก็บในห้องนิรภัย (ไม่แก้ไข/ไม่ลบข้อมูลที่ Link Hub เดิม)')||'').trim();if(!u)return 1;
-   if(!/^https:\/\/script\.google(usercontent)?\.com\//i.test(u))return toast('ใส่ URL ที่ขึ้นต้นด้วย https://script.google.com/')||1;
-   let list;try{const r=await(await fetch(u+(u.includes('?')?'&':'?')+'action=list')).json();list=r.data}catch(e){return toast('เชื่อมต่อ Link Hub เดิมไม่ได้')||1}
-   if(!Array.isArray(list))return toast('ไม่พบรายการระบบงานใน URL นี้')||1;
-   const out=[],have=lhList();for(const x of list){if(!x||!lhOk(x.url)||!x.title)continue;if(have.some(h=>h.url===String(x.url)&&h.title===String(x.title))||out.some(h=>h.url===String(x.url)&&h.title===String(x.title)))continue;out.push({id:lhId(out),title:String(x.title),subtitle:String(x.subtitle||''),url:String(x.url),icon:String(x.icon||''),category:String(x.category||''),pin:0})}
-   have.push(...out);toast(out.length?'นำเข้า '+out.length+' รายการแล้ว':'ไม่มีรายการใหม่ให้นำเข้า');if(out.length)lhStatusRun(1)}
+   el.classList.add('spin');lhStatusRun(1,1).then(()=>{const b=document.querySelector('.lhrf');if(b)b.classList.remove('spin')});return 1}
 });
 Object.assign(A,{
  lbopen:i=>{const l=by('lbl',i);if(!l)return 1;LBL={...lblDef(),w:l.w,h:l.h,dpi:l.dpi,mono:l.mono,els:JSON.parse(JSON.stringify(l.d)),cat:l.cat,name:l.t,id:l.id};LBL.sel=LBL.els.length?LBL.els[LBL.els.length-1].id:null;lblSnapNow();tab='img'},
