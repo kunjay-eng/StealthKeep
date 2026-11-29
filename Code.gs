@@ -1,6 +1,7 @@
-// StealthKeep backend v2.6.0 – วางใน Google Apps Script แล้ว Deploy เป็น Web app (Execute as: Me, Access: Anyone)
+// StealthKeep backend v2.6.1 – วางใน Google Apps Script แล้ว Deploy เป็น Web app (Execute as: Me, Access: Anyone)
 // บัญชีที่ Deploy สคริปต์นี้ ต้องเปิดโฟลเดอร์รูปได้ (เป็นเจ้าของ หรือถูกแชร์ให้)
-const TOKEN = 'เปลี่ยนเป็นรหัสลับของคุณ';
+// Token ไม่อยู่ในโค้ด: ตั้งที่ Project Settings (⚙️) → Script properties → Add script property → ชื่อ TOKEN ค่า = รหัสลับของคุณ
+const tok = () => PropertiesService.getScriptProperties().getProperty('TOKEN') || '';
 const BK_FOLDER = 'StealthKeep Backups'; // โฟลเดอร์ใน Google Drive ที่เก็บไฟล์สำรอง (สร้างให้อัตโนมัติ)
 const sh = () => { const s = SpreadsheetApp.getActiveSpreadsheet(); return s.getSheetByName('Vault') || s.insertSheet('Vault'); };
 const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -162,10 +163,10 @@ function lhStatus(urls) {
 function doGet(e) {
   const p = e.parameter;
   try {
-    if (p.token !== TOKEN) return out({ ok: false, error: 'bad token' });
+    if (!tok() || p.token !== tok()) return out({ ok: false, error: 'bad token' });
     if (p.action === 'bklist') return out({ ok: true, files: bkList() });
     if (p.action === 'bkget') return out({ ok: true, content: bkGet(String(p.id || '')) });
-    if (p.action === 'ver') return out({ ok: true, ver: '2.6.0', drive: 1, lh: 1 }); // แอปใช้เช็คว่า Deploy โค้ดใหม่แล้ว ก่อนส่งไฟล์สำรองขึ้น Drive
+    if (p.action === 'ver') return out({ ok: true, ver: '2.6.1', drive: 1, lh: 1 }); // แอปใช้เช็คว่า Deploy โค้ดใหม่แล้ว ก่อนส่งไฟล์สำรองขึ้น Drive
     if (p.action === 'folder') { // รายชื่อรูป + (ถ้าไม่ส่ง noimg=1) รูปแรกที่ต้องแสดงมาในรอบเดียว
       const files = list(p.id);
       if (!files.length) return out({ ok: true, files: files });
@@ -183,7 +184,7 @@ function doGet(e) {
 function doPost(e) {
   try {
     const b = JSON.parse(e.postData.contents);
-    if (b.token !== TOKEN) return out({ ok: false, error: 'bad token' });
+    if (!tok() || b.token !== tok()) return out({ ok: false, error: 'bad token' });
     if (b.action === 'drivebackup') return out(driveBackup(b));
     if (b.action === 'lhstatus') return out({ ok: true, res: lhStatus(b.urls) });
     if (b.action) return out({ ok: false, error: 'unknown action' }); // กันคำสั่งที่ไม่รู้จักไปเขียนทับข้อมูลบนชีต

@@ -1,4 +1,4 @@
-# StealthKeep v2.27.0
+# StealthKeep v2.27.1
 ห้องนิรภัยดิจิทัลแบบ PWA (HTML + Vanilla JS + Tailwind) — ข้อมูลเข้ารหัส AES-256-GCM ในเครื่อง (คีย์มาจาก PIN ผ่าน PBKDF2)
 
 ## ติดตั้งผ่าน GitHub Pages
@@ -11,7 +11,7 @@
 - **iPhone (Safari):** ปุ่มแชร์ → “เพิ่มไปยังหน้าจอโฮม”
 
 ## เชื่อม Google Sheets (ไม่บังคับ — ใช้กับอัลบั้ม และซิงก์สำรอง)
-1. สร้าง Google Sheet → Extensions → Apps Script → วางโค้ดจาก `Code.gs` แก้ `TOKEN`
+1. สร้าง Google Sheet → Extensions → Apps Script → วางโค้ดจาก `Code.gs` แล้วตั้ง Token ที่ Project Settings (⚙️) → Script properties → Add script property ชื่อ `TOKEN` (ไม่ใส่ในโค้ด)
 2. Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone)
 3. นำ URL + Token ไปใส่ในแอป: ตั้งค่า → Google Sheets Backend
 3.1 **ขอสิทธิ์ครั้งแรก:** ใน Apps Script เลือกฟังก์ชัน `authorize` → ▶ Run → อนุญาตสิทธิ์ (ถ้าเจอ error สิทธิ์ DriveApp ตอนสำรองขึ้น Drive ให้ทำข้อนี้ แล้ว Deploy New version) — ถ้าเปิดแสดงไฟล์ `appsscript.json` ไว้ ให้ใช้ scope ตามไฟล์ที่แนบมา
