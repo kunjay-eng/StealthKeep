@@ -1,4 +1,4 @@
-// StealthKeep backend v2.7.1 – วางใน Google Apps Script แล้ว Deploy เป็น Web app (Execute as: Me, Access: Anyone)
+// StealthKeep backend v2.8.0 – วางใน Google Apps Script แล้ว Deploy เป็น Web app (Execute as: Me, Access: Anyone)
 // บัญชีที่ Deploy สคริปต์นี้ ต้องเปิดโฟลเดอร์รูปได้ (เป็นเจ้าของ หรือถูกแชร์ให้)
 // Token ไม่อยู่ในโค้ด: ตั้งที่ Project Settings (⚙️) → Script properties → Add script property → ชื่อ TOKEN ค่า = รหัสลับของคุณ
 const tok = () => PropertiesService.getScriptProperties().getProperty('TOKEN') || '';
@@ -201,13 +201,27 @@ function checkArchive(rows) {
   return rows.length; // แอปลบจากคลังเมื่อเท่ากับที่ส่งมาเท่านั้น
 }
 
+// ---- กลุ่มงาน (เช็คลิสต์): สำรองกลุ่มงานที่เก็บในคลังเกิน 1 เดือน ลงชีต GroupArchive — ไม่บันทึกซ้ำ id เดิม ----
+function jobArchive(rows) {
+  rows = (Array.isArray(rows) ? rows : []).slice(0, 3000);
+  const s = SpreadsheetApp.getActiveSpreadsheet();
+  let t = s.getSheetByName('GroupArchive');
+  if (!t) { t = s.insertSheet('GroupArchive'); t.appendRow(['id', 'กลุ่มงาน', 'เช็คลิสต์', 'ภารกิจ', 'ระดับ', 'เพิ่มเมื่อ', 'เสร็จเมื่อ', 'กำหนด', 'เก็บเข้าคลังเมื่อ', 'สำรองเมื่อ']); t.setFrozenRows(1); }
+  const last = t.getLastRow(), have = {};
+  if (last > 1) t.getRange(2, 1, last - 1, 1).getValues().forEach(r => { have[String(r[0])] = 1; });
+  const now = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm');
+  const add = rows.filter(r => !have[String(r[0])]).map(r => r.slice(0, 9).map(String).concat([now]));
+  if (add.length) t.getRange(t.getLastRow() + 1, 1, add.length, 10).setNumberFormat('@').setValues(add);
+  return rows.length;
+}
+
 function doGet(e) {
   const p = e.parameter;
   try {
     if (!tok() || p.token !== tok()) return out({ ok: false, error: 'bad token' });
     if (p.action === 'bklist') return out({ ok: true, files: bkList() });
     if (p.action === 'bkget') return out({ ok: true, content: bkGet(String(p.id || '')) });
-    if (p.action === 'ver') return out({ ok: true, ver: '2.7.1', drive: 1, lh: 1, debt: 1, ck: 1 }); // แอปใช้เช็คว่า Deploy โค้ดใหม่แล้ว ก่อนส่งไฟล์สำรองขึ้น Drive
+    if (p.action === 'ver') return out({ ok: true, ver: '2.8.0', drive: 1, lh: 1, debt: 1, ck: 1 }); // แอปใช้เช็คว่า Deploy โค้ดใหม่แล้ว ก่อนส่งไฟล์สำรองขึ้น Drive
     if (p.action === 'folder') { // รายชื่อรูป + (ถ้าไม่ส่ง noimg=1) รูปแรกที่ต้องแสดงมาในรอบเดียว
       const files = list(p.id);
       if (!files.length) return out({ ok: true, files: files });
@@ -230,6 +244,7 @@ function doPost(e) {
     if (b.action === 'drivebackup') return out(driveBackup(b));
     if (b.action === 'debtarchive') return out({ ok: true, n: debtArchive(b.rows) });
     if (b.action === 'checkarchive') return out({ ok: true, n: checkArchive(b.rows) });
+    if (b.action === 'jobarchive') return out({ ok: true, n: jobArchive(b.rows) });
     if (b.action === 'lhstatus') return out({ ok: true, res: lhStatus(b.urls) });
     if (b.action) return out({ ok: false, error: 'unknown action' }); // กันคำสั่งที่ไม่รู้จักไปเขียนทับข้อมูลบนชีต
     writeBlob(String(b.blob || '')); // เก็บเฉพาะข้อมูลที่เข้ารหัสแล้ว
