@@ -261,6 +261,7 @@ body.lhon #up{margin-bottom:3.8rem}
 .lbth{background:#fff;border-radius:8px;padding:4px;display:grid;place-items:center}.lbth img{max-width:100%;height:auto}
 #app input[type=range].lr{padding:0;min-height:0;height:1.6rem;flex:1;border:0;background:transparent;accent-color:var(--acc)}
 .ppov{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(2,6,23,.94);backdrop-filter:blur(6px);padding:1rem}.ppbox{width:min(92vw,21rem);text-align:center;display:flex;flex-direction:column;gap:.6rem;align-items:center}.ppsv{width:100%;max-width:20rem;touch-action:none;user-select:none;-webkit-user-select:none}.ppsv .pd{fill:rgba(148,163,184,.25);stroke:#475569;stroke-width:2}.ppsv .pd.on{fill:#10B981;stroke:#6EE7B7}.ppsv .pl{fill:none;stroke:#10B981;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}.ppsv.bad .pd.on{fill:#EF4444;stroke:#FCA5A5}.ppsv.bad .pl{stroke:#EF4444}.ppm{min-height:1.3rem}.ppbtn{display:flex;flex-direction:column;gap:.6rem;width:100%}
+.dbeq .dbw{display:none}.dbbig{font-variant-numeric:tabular-nums}#dbf input[type=checkbox]{width:1.4rem;min-height:1.4rem;height:1.4rem;padding:0;accent-color:#10B981}
 </style>
 </head>
 <body>
@@ -312,7 +313,7 @@ body.lhon #up{margin-bottom:3.8rem}
 </div></dialog>
 
 <script>
-const VER='2.27.2',$=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder();
+const VER='2.29.0',$=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b64=b=>{const u=new Uint8Array(b);let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(t)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -322,7 +323,7 @@ async function unseal(t,k){const o=JSON.parse(t);return JSON.parse(dec.decode(aw
 let meta=JSON.parse(localStorage.sk_meta||'null'),S,K,duress=false,tab='home',buf='',first=null,LB=null,idle,editing=null,deferred,RS=null,AT=null,ABUSY=0,ABC=0,ABD=20000,ABL='';
 const PLR={q:[],i:-1,n:0,sh:0,rp:0,yt:null,err:0,ply:0,k:'',busy:0,soft:0,url:'',slt:0,sk:0,cid:null,nid:null,nok:0,sub:'',nx:-1},DRP=new Map(),DRPG=new Map();let YTP=null;
 const IMG=new Map(),PEND=new Map(),MAXRAM=60,MAXDB=600,MAXAUD=40,CAP=500,WARMP=new Map(),WB=3,WW=2;let NOBATCH=0; // IMG = blob URL ของรูปในหน่วยความจำ, PEND = รูปที่กำลังโหลด, WARMP = รูปที่กำลังโหลดแบบชุดทั้งอัลบั้ม, WB = รูปต่อชุด, WW = จำนวนชุดพร้อมกัน, CAP = จำนวนรูปสูงสุดที่โหลดล่วงหน้าต่ออัลบั้ม
-const DEF=()=>({check:[],notes:[],lh:[],alb:[],docs:[],pl:[],pls:[],arch:[],lbl:[],tpl:[],cats:{},acats:{},dcats:{},set:{auto:60,api:'',token:'',arch:30}});
+const DEF=()=>({check:[],notes:[],lh:[],alb:[],docs:[],pl:[],pls:[],arch:[],lbl:[],tpl:[],debt:[],cats:{},acats:{},dcats:{},set:{auto:60,api:'',token:'',arch:30}});
 const decoy=()=>({...DEF(),check:[{id:1,at:Date.now()-72e5,t:'ซื้อของเข้าบ้าน',lv:'N',d:0}],notes:[{id:1,t:'รายการซื้อ',h:'นม ไข่ ขนมปัง',pin:0,cat:'ทั่วไป'}],docs:[{id:1,t:'ใบเสร็จค่าน้ำ',u:'https://example.com'}]});
 const save=async()=>{if(!duress&&K){localStorage.sk_data=await seal(S);autoQ()}};
 const log=()=>{};
@@ -425,8 +426,8 @@ async function autoPush(){clearTimeout(AT);AT=null;if(!abOn()||localStorage.sk_d
   catch(e){abSt('⚠️ เชื่อมต่อไม่ได้ — จะลองใหม่เมื่อมีการแก้ข้อมูลครั้งถัดไป')}finally{ABUSY=0}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&AT)autoPush();if(document.hidden&&S&&S.cpat&&PAT.pu.size){PAT.pu.clear();if(nLk!==null&&S.cpat[nLk]&&editing===null){nLk=null;R()}}});
 
-function enter(){first=null;PLR.soft=0;clearTimeout(PLR.slt);if(duress)plStop();S.arch||=[];S.jobs||=[];S.pl||=[];S.lbl||=[];S.tpl||=[];S.lh||=[];lhMigrate();S.set.csz||=[];S.cats||={};S.acats||={};S.dcats||={};for(const d of S.docs){const c=d.cat||'ทั่วไป';if(S.dcats[c]===undefined)S.dcats[c]=dNext()}for(const a of S.alb){const c=dCat(a);if(S.acats[c]===undefined)S.acats[c]=aNext()}for(const n of S.notes){const c=dCat(n);if(S.cats[c]===undefined)S.cats[c]=nNext()}S.cpat||={};for(const k of Object.keys(S.cpat))if(!S.notes.some(n=>dCat(n)===k))delete S.cpat[k];S.set.arch??=30;if(!duress&&S.set.arch>0){const lim=Date.now()-S.set.arch*864e5,old=S.check.filter(c=>c.d&&c.dn&&c.dn<lim&&!c.j);if(old.length){S.arch.unshift(...old);S.check=S.check.filter(c=>!old.includes(c));save()}}$('#gate').classList.add('hidden');$('#app').classList.remove('hidden');const t=new URLSearchParams(location.search).get('tab');if(t&&TABS.some(x=>x[0]===t))tab=t;R();bump()}
-function lock(){PAT.pu.clear();nPat=null;document.querySelectorAll('.ppov').forEach(x=>x.remove());bkClose();plStop();LBL=null;pEd=null;nLk=null;aLk=null;dLk=null;sLk=null;plG='ทั้งหมด';nClr=null;nOrd=0;if(AT)autoPush();lhReset();S=K=null;IMG.forEach(u=>URL.revokeObjectURL(u));IMG.clear();PEND.clear();NL.clear();RV.clear();EX.clear();ckF='todo';ckJ=null;jEd=null;jFoc=null;jAdd=null;aEd=null;ckEd=null;dEd=null;buf='';editing=null;LB=null;$('#lb').classList.add('hidden');$('#app').classList.add('hidden');$('#gate').classList.remove('hidden');$('#q').value='';gate('ใส่ PIN 6 หลัก');dots()}
+function enter(){first=null;PLR.soft=0;clearTimeout(PLR.slt);if(duress)plStop();S.arch||=[];S.jobs||=[];S.pl||=[];S.lbl||=[];S.tpl||=[];S.lh||=[];S.debt||=[];lhMigrate();S.set.csz||=[];S.cats||={};S.acats||={};S.dcats||={};for(const d of S.docs){const c=d.cat||'ทั่วไป';if(S.dcats[c]===undefined)S.dcats[c]=dNext()}for(const a of S.alb){const c=dCat(a);if(S.acats[c]===undefined)S.acats[c]=aNext()}for(const n of S.notes){const c=dCat(n);if(S.cats[c]===undefined)S.cats[c]=nNext()}S.cpat||={};for(const k of Object.keys(S.cpat))if(!S.notes.some(n=>dCat(n)===k))delete S.cpat[k];S.set.arch??=30;if(!duress&&S.set.arch>0){const lim=Date.now()-S.set.arch*864e5,old=S.check.filter(c=>c.d&&c.dn&&c.dn<lim&&!c.j);if(old.length){S.arch.unshift(...old);S.check=S.check.filter(c=>!old.includes(c));save()}}$('#gate').classList.add('hidden');$('#app').classList.remove('hidden');const t=new URLSearchParams(location.search).get('tab');if(t&&TABS.some(x=>x[0]===t))tab=t;R();bump();setTimeout(()=>dbArchive(0),4000);setTimeout(()=>ckArchive(0),7000)}
+function lock(){PAT.pu.clear();nPat=null;document.querySelectorAll('.ppov').forEach(x=>x.remove());bkClose();plStop();LBL=null;pEd=null;nLk=null;aLk=null;dLk=null;sLk=null;plG='ทั้งหมด';nClr=null;nOrd=0;if(AT)autoPush();lhReset();dbLk=null;dbEd=null;dbB=0;dbH=null;S=K=null;IMG.forEach(u=>URL.revokeObjectURL(u));IMG.clear();PEND.clear();NL.clear();RV.clear();EX.clear();ckF='todo';ckJ=null;jEd=null;jFoc=null;jAdd=null;aEd=null;ckEd=null;dEd=null;buf='';editing=null;LB=null;$('#lb').classList.add('hidden');$('#app').classList.add('hidden');$('#gate').classList.remove('hidden');$('#q').value='';gate('ใส่ PIN 6 หลัก');dots()}
 function bump(){clearTimeout(idle);const a=S&&S.set.auto;if(a>0)idle=setTimeout(()=>PLR.ply&&PLR.k==='dr'?softLock():lock(),a*1000)}
 ['click','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>S&&bump(),{passive:true}));
 $('#lock').onclick=lock;
@@ -434,7 +435,7 @@ $('#rf').onclick=async()=>{const b=$('#rf');b.classList.add('spin');try{const r=
 gate(meta?'ใส่ PIN 6 หลัก':'ตั้ง PIN 6 หลักสำหรับห้องนิรภัย');
 
 /* ---------- Views ---------- */
-const TABS=[['home','🏠','หน้าแรก'],['check','✅','เช็คลิสต์'],['notes','📝','โน้ตลับ'],['alb','🖼️','อัลบั้ม'],['docs','📄','เอกสาร'],['pl','🎵','เพลง'],['set','⚙️','ตั้งค่า'],['img','🏷️','สร้างรูป'],['lh','🔗','ลิงค์ฮับ']],NAV=[['home','🏠','หน้าแรก'],['check','✅','เช็คลิสต์'],['docs','📄','เอกสาร',1],['notes','📝','โน้ตลับ'],['lh','🔗','ลิงค์ฮับ']],SHORT=[['alb','🖼️','อัลบั้ม','#3B82F6'],['pl','🎵','เพลง','#A78BFA'],['img','🏷️','สร้างรูป','#F59E0B'],['set','⚙️','ตั้งค่า','#94A3B8']];
+const TABS=[['home','🏠','หน้าแรก'],['check','✅','เช็คลิสต์'],['notes','📝','โน้ตลับ'],['alb','🖼️','อัลบั้ม'],['docs','📄','เอกสาร'],['pl','🎵','เพลง'],['set','⚙️','ตั้งค่า'],['img','🏷️','สร้างรูป'],['lh','🔗','ลิงค์ฮับ'],['debt','💰','ลูกหนี้']],NAV=[['home','🏠','หน้าแรก'],['check','✅','เช็คลิสต์'],['docs','📄','เอกสาร',1],['notes','📝','โน้ตลับ'],['lh','🔗','ลิงค์ฮับ']],SHORT=[['debt','💰','ลูกหนี้','#F97316'],['alb','🖼️','อัลบั้ม','#3B82F6'],['pl','🎵','เพลง','#A78BFA'],['img','🏷️','สร้างรูป','#F59E0B'],['set','⚙️','ตั้งค่า','#94A3B8']];
 const PAL=['#10B981','#06B6D4','#F59E0B','#8B5CF6','#EC4899','#3B82F6'],catC=c=>DPAL[S.cats[c]??0]||DPAL[0];
 let nOrd=0,aOrd=0,ckF='todo',ckJ=null,jEd=null,jFoc=null,jAdd=null,ckN=20,nCat='ทั้งหมด',ckEd=null,aCat='ทั้งหมด',aEd=null,dEd=null,pEd=null,plG='ทั้งหมด',plF=null,plSel=null,aLk=null,aAn=0,aClr=null,dLk=null,dOrd=0,dClr=null,dAn=0,krTop=0,nLk=null,nAn=0,nClr=null,plAn=0,sLk=null,sAn=0;const PLB=new Set();const RV=new Set(),EX=new Set(),HLP=new Set();
 /* v2.25 รหัสวาดรูปรายล็อคเกอร์ (โน้ตลับ) */
@@ -542,7 +543,7 @@ check:()=>{if(ckEd!==null){const c=ckEd?by('check',ckEd):{t:'',lv:'N'};if(ckEd&&
  const ST=S.check.filter(c=>!c.j),T=ST.filter(c=>!c.d),D=ST.filter(c=>c.d),L=ckF==='todo'?T:ckF==='done'?D:S.arch,sh=L.slice(0,ckN);
  return jr+`<button class="btn w-full" data-a="cnew">+ ภารกิจใหม่</button>`
  +`<div class="chips">${chip(ckF==='todo','cf','todo','ค้างอยู่ '+T.length)}${chip(ckF==='done','cf','done','เสร็จแล้ว '+D.length)}${chip(ckF==='arch','cf','arch','คลัง '+S.arch.length)}</div>`
- +(ckF==='done'&&D.length?`<button class="btn2 w-full" data-a="carcall">เก็บที่เสร็จทั้งหมดเข้าคลัง</button>`:'')+(ckF==='arch'&&S.arch.length?`<button class="btn2 w-full dngb" data-a="cclear">ล้างคลังถาวร</button>`:'')
+ +(ckF==='done'&&D.length?`<button class="btn2 w-full" data-a="carcall">เก็บที่เสร็จทั้งหมดเข้าคลัง</button>`:'')+(ckF==='arch'&&S.arch.length?(duress?'':`<button class="btn2 w-full" data-a="ckarch">☁️ สำรองคลังเข้า Google Sheet แล้วเคลียร์</button><p class="text-xs text-slate-500">สำรองลงแท็บ CheckArchive ใน Sheet แล้วลบออกจากเครื่องเมื่อ Sheet ยืนยันแล้ว • ทำให้อัตโนมัติทุกครั้งที่เปิดแอป (ถ้าตั้งค่า Google Sheets Backend ไว้)</p>`)+`<button class="btn2 w-full dngb" data-a="cclear">ล้างคลังถาวร</button>`:'')
  +`<div class="space-y-3">${sh.map(c=>ckItem(c,ckF==='arch')).join('')||empty(ckF==='todo'?'ไม่มีภารกิจค้าง 🎉':ckF==='done'?'ยังไม่มีรายการที่เสร็จ':'คลังว่าง')}</div>`+(L.length>ckN?`<button class="btn2 w-full" data-a="more">แสดงเพิ่ม (เหลือ ${L.length-ckN})</button>`:'')},
 notes:()=>{if(editing!==null){const n=S.notes.find(x=>x.id===editing)||{},cats=ordCats('cord',Object.keys(S.cats)),c0=n.cat||(editing?'':nLk||''),ci=S.cats[c0]??nNext();
  return secx(n.id?'แก้ไขโน้ต':'โน้ตใหม่','ncancel',fld('🗄️ ล็อคเกอร์ (หมวดหมู่) *',`<input id="nc" placeholder="เช่น รหัสผ่าน, ธนาคาร, งาน" value="${esc(c0)}">`,'พิมพ์ชื่อล็อคเกอร์ใหม่ได้เลย หรือแตะเลือกจากล็อคเกอร์ที่มีอยู่')
@@ -619,9 +620,9 @@ set:()=>{const row=(l,a,d)=>`<div class="space-y-2"><button class="btn2 w-full" 
 };
 function R(){$('#nav').innerHTML=NAV.map(([k,i,n,m])=>`<a href="#" data-go="${k}" class="${m?'mid ':''}${k===tab||(k==='home'&&SHORT.some(x=>x[0]===tab))?'on':''}">${m?`<div class="mi">${i}</div>`:`<div class="text-lg">${i}</div>`}${n}</a>`).join('');
   const q=$('#q').value.trim().toLowerCase();$('#lhfab').classList.toggle('hidden',!(tab==='lh'&&!duress&&!q));document.body.classList.toggle('lhon',tab==='lh'&&!q);
-  if(q){const hits=[...S.check.map(x=>['check','✅',x.t]),...(S.jobs||[]).filter(x=>!x.arch).map(x=>['check','📁',x.t]),...S.notes.filter(x=>!lkd(dCat(x))).map(x=>['notes','📝',x.t]),...S.alb.map(x=>['alb','🖼️',x.t]),...S.docs.map(x=>['docs','📄',x.t]),...S.pl.map(x=>['pl','🎵',x.t]),...S.lbl.map(x=>['img','🏷️',x.t||'']),...lhList().map(x=>['lh','🔗',x.title||''])].filter(h=>h[2].toLowerCase().includes(q));
+  if(q){const hits=[...S.check.map(x=>['check','✅',x.t]),...(S.jobs||[]).filter(x=>!x.arch).map(x=>['check','📁',x.t]),...S.notes.filter(x=>!lkd(dCat(x))).map(x=>['notes','📝',x.t]),...S.alb.map(x=>['alb','🖼️',x.t]),...S.docs.map(x=>['docs','📄',x.t]),...S.pl.map(x=>['pl','🎵',x.t]),...S.lbl.map(x=>['img','🏷️',x.t||'']),...lhList().map(x=>['lh','🔗',x.title||'']),...[...new Set(dbl().map(x=>x.n))].map(n=>['debt','💰',n])].filter(h=>h[2].toLowerCase().includes(q));
     $('#view').innerHTML=sec('ผลการค้นหา',hits.map(h=>`<a href="#" data-go="${h[0]}" class="block py-2 text-white break-words">${h[1]} ${esc(h[2])}</a>`).join('')||empty('ไม่พบรายการ'));return}
-  $('#view').innerHTML=V[tab]();hyd();if(tab==='check'){const ac=$('#view .chips .chip.on');if(ac&&ac.scrollIntoView)ac.scrollIntoView({inline:'center',block:'nearest'});if(swDir){const v=$('#view');v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add(swDir>0?'swl':'swr');swDir=0}}if(jFoc!==null){const f=$('#jin-'+jFoc);jFoc=null;if(f)f.focus()}if(tab==='img')lblHyd();if(tab==='lh'){const ac=$('#view .lhchip.on');if(ac&&ac.scrollIntoView)ac.scrollIntoView({inline:'center',block:'nearest'})}if(krTop){krTop=0;$('#view').scrollTop=0}}
+  $('#view').innerHTML=V[tab]();hyd();if(tab==='check'){const ac=$('#view .chips .chip.on');if(ac&&ac.scrollIntoView)ac.scrollIntoView({inline:'center',block:'nearest'});if(swDir){const v=$('#view');v.classList.remove('swl','swr');void v.offsetWidth;v.classList.add(swDir>0?'swl':'swr');swDir=0}}if(jFoc!==null){const f=$('#jin-'+jFoc);jFoc=null;if(f)f.focus()}if(tab==='debt'&&dbB)dbPrev();if(tab==='img')lblHyd();if(tab==='lh'){const ac=$('#view .lhchip.on');if(ac&&ac.scrollIntoView)ac.scrollIntoView({inline:'center',block:'nearest'})}if(krTop){krTop=0;$('#view').scrollTop=0}}
 $('#q').oninput=R;
 
 /* ---------- Actions ---------- */
@@ -660,7 +661,7 @@ const A={
  cclear:()=>{if(confirm('ลบรายการในคลังทั้งหมดถาวร?'))S.arch=[]},
  nnew:()=>{editing=0;nClr=null;nPat=null}, ncancel:()=>{editing=null;nClr=null;nPat=null}, nedit:i=>{editing=+i;nClr=null;nPat=null}, nlk:async(i,e)=>{const c=e.dataset.c;if(S.cpat[c]&&!PAT.pu.has(c)){if(!await patCheck(c))return 1;PAT.pu.add(c)}nLk=c;nAn=1;krTop=1}, nren:()=>{const o=nLk,n=renLk(S.notes,S.cats,'cord',nLk);if(n===null)return 1;if(S.cpat[o]){if(!S.cpat[n])S.cpat[n]=S.cpat[o];delete S.cpat[o]}if(PAT.pu.delete(o))PAT.pu.add(n);nLk=n;toast('เปลี่ยนชื่อล็อคเกอร์แล้ว')},
  npatt:async()=>{const sw=$('#npsw');if(nPat){nPat=null}else{const r=await patSet();if(!r)return 1;nPat=r}const c=val('#nc')||'ทั่วไป';$('#npat').innerHTML=patHtml(c);return 1},
- npatm:async()=>{const c=nLk;if(c===null)return 1;if(!S.cpat[c]){const r=await patSet();if(!r)return 1;S.cpat[c]=r;PAT.pu.add(c);toast('เพิ่มรหัสวาดให้ล็อคเกอร์แล้ว');return}const m=await patMenu();if(!m)return 1;if(!await patCheck(c,'🔐 ยืนยันรหัสเดิม'))return 1;if(m==='off'){delete S.cpat[c];toast('ปิดรหัสวาดแล้ว');return}const r=await patSet();if(!r)return 1;S.cpat[c]=r;toast('เปลี่ยนรหัสวาดแล้ว')}, ncolor:(i,e)=>{nClr=+e.dataset.c;dSwHi(nClr,'#nsw');return 1}, lkexit:()=>{if(tab==='notes'){PAT.pu.delete(nLk);nLk=null}else if(tab==='alb')aLk=null;else if(tab==='docs')dLk=null;else if(tab==='pl'){plG='ทั้งหมด';plSel=null}else if(tab==='set')sLk=null;krTop=1}, slk:(i,e)=>{sLk=e.dataset.c;sAn=1;krTop=1}, nsort:(i,e)=>{S.set.nsort=e.dataset.c}, nord:()=>{nOrd=1}, nordx:()=>{nOrd=0}, nmv:(i,e)=>mvCat('cord',S.notes,e),
+ npatm:async()=>{const c=nLk;if(c===null)return 1;if(!S.cpat[c]){const r=await patSet();if(!r)return 1;S.cpat[c]=r;PAT.pu.add(c);toast('เพิ่มรหัสวาดให้ล็อคเกอร์แล้ว');return}const m=await patMenu();if(!m)return 1;if(!await patCheck(c,'🔐 ยืนยันรหัสเดิม'))return 1;if(m==='off'){delete S.cpat[c];toast('ปิดรหัสวาดแล้ว');return}const r=await patSet();if(!r)return 1;S.cpat[c]=r;toast('เปลี่ยนรหัสวาดแล้ว')}, ncolor:(i,e)=>{nClr=+e.dataset.c;dSwHi(nClr,'#nsw');return 1}, lkexit:()=>{if(tab==='notes'){PAT.pu.delete(nLk);nLk=null}else if(tab==='alb')aLk=null;else if(tab==='docs')dLk=null;else if(tab==='pl'){plG='ทั้งหมด';plSel=null}else if(tab==='set')sLk=null;else if(tab==='debt')dbLk=null;krTop=1}, slk:(i,e)=>{sLk=e.dataset.c;sAn=1;krTop=1}, nsort:(i,e)=>{S.set.nsort=e.dataset.c}, nord:()=>{nOrd=1}, nordx:()=>{nOrd=0}, nmv:(i,e)=>mvCat('cord',S.notes,e),
  pickcat:(i,e)=>{$('#nc').value=e.dataset.c;nClr=null;dSwHi(S.cats[e.dataset.c],'#nsw');if($('#npat'))$('#npat').innerHTML=patHtml(e.dataset.c);return 1},
  fmt:(i,e)=>{const c=e.dataset.c,s=getSelection();if(!s.rangeCount||!$('#nh').contains(s.anchorNode)){toast('แตะในช่องเนื้อหา/ลากคลุมข้อความก่อน');return 1}
   document.execCommand('styleWithCSS',false,true);
@@ -994,8 +995,101 @@ Object.assign(A,{
  lbdl:async i=>{const l=by('lbl',i);if(l)await lblShare(await lblBlob({w:l.w,h:l.h,dpi:l.dpi,els:l.d,mono:l.mono}),l.t,1);return 1},
  lbdel:i=>{if(confirm('ลบฉลากนี้?')){rm('lbl',i);LBC.clear();if(LBL&&LBL.id==i)LBL.id=0}}});
 
+
+/* ---------- ลูกหนี้ v2.28 : เก็บเฉพาะที่จำเป็น {id,y:L|P,n,d,a,t?} • ชำระครบเกิน 30 วัน → สำรอง Google Sheet แล้วลบออกจากเครื่อง ---------- */
+let dbLk=null,dbEd=null,dbTy='L',dbB=0,dbH=null,dbN=30,dbBusy=0,dbAn=0;
+const dbl=()=>S.debt||(S.debt=[]),dbC100=x=>Math.round(x*100),dbFm=c=>'฿'+(c/100).toLocaleString('th-TH',{minimumFractionDigits:0,maximumFractionDigits:2}),dbT=()=>new Date().toLocaleDateString('sv-SE'),
+dbD=d=>{const x=new Date(d+'T00:00');return isNaN(x)?d:x.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})},
+dbC=n=>{let h=0;for(const ch of String(n))h=(h*31+ch.codePointAt(0))>>>0;return DPAL[h%DPAL.length]},
+dbAmt=v=>{const x=parseFloat(String(v||'').replace(/,/g,''));return isFinite(x)&&x>0?Math.round(x*100)/100:0},
+dbNm=n=>{n=String(n||'').trim().replace(/\s+/g,' ');const l=n.toLowerCase(),f=dbl().find(r=>r.n.toLowerCase()===l);return f?f.n:n},
+dbBal=(n,ex)=>dbl().filter(r=>r.n===n&&r.id!=ex).reduce((t,r)=>t+(r.y==='L'?1:-1)*dbC100(r.a),0),
+dbId=()=>{let n=uid();while(dbl().some(x=>x.id==n))n++;return n},
+dbSum=()=>{const m=new Map();for(const r of dbl()){let e=m.get(r.n);if(!e)m.set(r.n,e={n:r.n,b:0,k:0,d:''});e.b+=(r.y==='L'?1:-1)*dbC100(r.a);e.k++;if(r.d>e.d)e.d=r.d}return[...m.values()].sort((a,b)=>(b.b>0)-(a.b>0)||(a.b>0&&b.b>0?b.b-a.b:(a.d<b.d?1:a.d>b.d?-1:0)))},
+dbRow=r=>{const L=r.y==='L',c=L?'#F97316':'#10B981';return card(c,`<div class="flex items-center gap-3"><div class="flex-1 min-w-0"><div class="meta">${tg(L?'ให้กู้':'รับชำระ',c)}<span>${dbD(r.d)}</span></div><b class="text-white text-lg block mt-1 dbbig">${L?'+':'−'}${dbFm(dbC100(r.a))}</b>${r.t?`<p class="text-xs text-slate-400 break-words mt-1">${esc(r.t)}</p>`:''}</div>${pill(ab('dbedit',r.id,IC.edit),ab('dbdel',r.id,IC.trash,'dng'))}</div>`)},
+dbOpen=(i,L)=>{const x=L[i],c=dbC(x.n),an=dbAn;dbAn=0;const A_=dbl().filter(r=>r.n===x.n).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.id-a.id);
+ return `<button class="btn w-full" data-a="dbnew">+ บันทึกรายการของ ${esc(x.n)}</button>`+krOpen(c,i,x.n,`${x.k} รายการ`,`<div class="glass p-4 text-center"><div class="text-xs text-slate-400">${x.b>0?'ยอดค้างชำระ':x.b<0?'ชำระเกิน':'ชำระครบแล้ว'}</div><div class="text-3xl font-bold dbbig" style="color:${x.b>0?'#F97316':'#10B981'}">${dbFm(Math.abs(x.b))}</div></div>`+(x.b>0?`<button class="btn2 w-full" data-a="dbsettle">💯 รับชำระเต็มจำนวน (กลบหนี้ทั้งหมด)</button>`:'')+`<div class="space-y-3 mt-3">${A_.slice(0,dbN).map(dbRow).join('')}</div>`+(A_.length>dbN?`<button type="button" class="chip" data-a="dbmore">แสดงเพิ่ม (${A_.length-dbN})</button>`:''),an)},
+dbForm=()=>{const r=dbEd?by('debt',dbEd):{y:dbTy,n:dbLk||'',d:dbT(),a:'',t:''};if(dbEd&&!r){dbEd=null;return V.debt()}const y=r.y;
+ return secx(dbEd?'แก้ไขรายการ':'บันทึกรายการ','dbcancel',fld('ประเภท',`<div id="dty" class="grid grid-cols-2 gap-2">${chip(y==='L','dbty','L','💸 ให้กู้')}${chip(y==='P','dbty','P','✅ รับชำระ')}</div>`)
+ +fld('ชื่อลูกหนี้',`<input id="dn" list="dbn" maxlength="40" autocomplete="off" placeholder="พิมพ์ชื่อ หรือเลือกจากรายชื่อ" value="${esc(r.n)}"><datalist id="dbn">${dbSum().map(x=>`<option value="${esc(x.n)}">`).join('')}</datalist>`)
+ +fld('วันที่',`<input type="date" id="dd" value="${esc(r.d)}">`)
+ +fld('ยอดเงิน (บาท)',`<input id="da" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${r.a||''}"><button type="button" id="dfull" class="btn2 w-full mt-2 ${y==='P'?'':'hidden'}" data-a="dbfull">💯 ชำระเต็มจำนวน (กลบหนี้ทั้งหมด)</button>`)
+ +fld('หมายเหตุ',`<input id="dt" maxlength="80" autocomplete="off" placeholder="ไม่บังคับ" value="${esc(r.t||'')}">`)
+ +`<button class="btn w-full" data-a="dbsave">💾 บันทึก</button>`+(dbEd?`<button class="btn2 w-full dngb" data-a="dbdel" data-i="${dbEd}">🗑️ ลบรายการนี้</button>`:''))},
+dbPR=(n='',w='1')=>`<div class="bpr flex gap-2 items-center"><input class="bpn" list="dbn" maxlength="40" autocomplete="off" placeholder="ชื่อลูกหนี้" value="${esc(n)}"><input class="bpw dbw" inputmode="decimal" autocomplete="off" aria-label="สัดส่วน" placeholder="ส่วน" value="${esc(w)}" style="max-width:4.5rem"><select class="bpx" aria-label="ปัดเศษ" style="max-width:5.8rem;padding:.5rem .3rem"><option value="">ไม่ปัด</option><option value="u">ปัดขึ้น</option><option value="d">ปัดลง</option></select><button type="button" class="chip" data-a="dbprm" aria-label="ลบ">✕</button></div>`,
+dbBill=()=>secx('🧾 แชร์บิล','dbcancel',`<div id="dbf" data-m="E" class="space-y-4 dbeq">`
+ +fld('ชื่อบิล / หมายเหตุ',`<input id="bn" maxlength="50" autocomplete="off" placeholder="เช่น ข้าวเย็นร้านส้มตำ">`)
+ +fld('วันที่',`<input type="date" id="bd" value="${dbT()}">`)
+ +fld('ยอดรวมบิล (บาท)',`<input id="ba" inputmode="decimal" autocomplete="off" placeholder="0.00">`)
+ +fld('วิธีแชร์',`<div id="bmd" class="grid grid-cols-2 gap-2">${chip(1,'dbbm','E','⚖️ หารเท่ากัน')}${chip(0,'dbbm','R','📊 ตามสัดส่วน')}</div>`,'หารเท่ากัน = ทุกคนจ่ายเท่ากัน • ตามสัดส่วน = ใส่ส่วนของแต่ละคน เช่น 2 : 3 : 1 • เลือก “ปัดขึ้น/ปัดลง” เป็นเลขบาทเต็มให้คนไหนก็ได้ คนที่ “ไม่ปัด” จะรับส่วนต่างเพื่อให้ยอดรวมตรงกับบิล (ถ้าเป็นฉันและคนอื่นหารกัน ส่วนต่างจะไปอยู่ที่ฉันได้)')
+ +fld('คนที่แชร์ (เลือกลูกหนี้ได้หลายคน)',`<div class="flex items-center gap-2 text-white"><input type="checkbox" id="bme" checked><span class="flex-1 min-w-0">ฉัน (ผู้จ่ายบิล)</span><input id="bmw" class="dbw" inputmode="decimal" value="1" aria-label="ส่วนของฉัน" style="max-width:4.5rem"><select id="bmx" aria-label="ปัดเศษ" style="max-width:5.8rem;padding:.5rem .3rem"><option value="">ไม่ปัด</option><option value="u">ปัดขึ้น</option><option value="d">ปัดลง</option></select></div><datalist id="dbn">${dbSum().map(x=>`<option value="${esc(x.n)}">`).join('')}</datalist><div id="bps" class="space-y-2 mt-2">${dbPR()}${dbPR()}</div><button type="button" class="btn2 w-full mt-2" data-a="dbpadd">+ เพิ่มคน</button>`)
+ +`<div id="dbpv" class="glass p-3 text-sm space-y-1"></div><button class="btn w-full" data-a="dbbsave">💾 บันทึกเข้าลูกหนี้</button></div>`),
+dbCalc=()=>{const f=$('#dbf');if(!f)return null;const eq=f.dataset.m==='E',tot=dbC100(dbAmt($('#ba').value)),P=[];
+ if($('#bme').checked)P.push({n:'',w:eq?1:dbAmt($('#bmw').value),x:$('#bmx').value});
+ document.querySelectorAll('#bps .bpr').forEach(r=>{const n=dbNm(r.querySelector('.bpn').value);if(n)P.push({n,w:eq?1:dbAmt(r.querySelector('.bpw').value),x:r.querySelector('.bpx').value})});
+ const Q=P.filter(p=>p.w>0),sw=Q.reduce((t,p)=>t+p.w,0);if(!tot||!sw)return{tot,P:[]};
+ let rem=tot;Q.forEach(p=>{p.c=Math.floor(tot*p.w/sw+1e-9);rem-=p.c});for(let i=0;rem>0;i=(i+1)%Q.length,rem--)Q[i].c++;
+ Q.forEach(p=>{p.b=p.c;if(p.x==='u')p.c=Math.ceil(p.b/100)*100;else if(p.x==='d')p.c=Math.floor(p.b/100)*100});
+ const U=Q.filter(p=>!p.x);let diff=tot-Q.reduce((t,p)=>t+p.c,0),err='';
+ if(diff){if(!U.length)err='ทุกคนถูกตั้งให้ปัดเศษ ยอดรวมไม่ตรงบิล (ต่างอยู่ '+dbFm(Math.abs(diff))+') — ให้ปล่อยอย่างน้อย 1 คนเป็น “ไม่ปัด”';else{const su=U.reduce((t,p)=>t+p.b,0);let r2=diff;U.forEach(p=>{const a=su?Math.trunc(diff*p.b/su):Math.trunc(diff/U.length);p.c+=a;r2-=a});const st=r2>0?1:-1;for(let i=0;r2!==0;i=(i+1)%U.length,r2-=st)U[i].c+=st}}
+ if(!err&&Q.some(p=>p.c<0))err='ยอดบางคนติดลบ — ปรับการปัดเศษใหม่';
+ return{tot,P:Q,err}},
+dbPrev=()=>{const el=$('#dbpv');if(!el)return;const r=dbCalc();if(!r||!r.P.length){el.innerHTML='<span class="text-slate-500">ใส่ยอดบิลและชื่อคนที่แชร์ เพื่อดูยอดที่ต้องจ่ายของแต่ละคน</span>';return}
+ el.innerHTML=r.P.map(p=>`<div class="flex justify-between"><span class="text-white">${p.n?esc(p.n):'ฉัน'}</span><b class="text-white dbbig">${dbFm(p.c)}${p.x?` <span class="text-xs text-slate-400">${p.x==='u'?'⬆️':'⬇️'}</span>`:''}</b></div>`).join('')+`<div class="flex justify-between text-xs text-slate-400 pt-1"><span>รวมบิล</span><span>${dbFm(r.P.reduce((t,p)=>t+p.c,0))} / ${dbFm(r.tot)}</span></div>`+(r.err?`<p class="text-xs" style="color:#F87171">⚠️ ${r.err}</p>`:'')},
+dbHist=()=>secx('☁️ ประวัติใน Google Sheet','dbhx',`<p class="text-sm text-slate-300">${esc(dbH.n)} • ${dbH.rows.length} รายการ</p>`+(dbH.rows.map(r=>{const L=r[2]==='L',c=L?'#F97316':'#10B981';return `<div class="py-2 border-b border-slate-700/50"><div class="flex justify-between gap-2"><span class="meta">${tg(L?'ให้กู้':'รับชำระ',c)}<span>${dbD(r[3])}</span></span><b class="text-white dbbig">${L?'+':'−'}${dbFm(dbC100(r[4]))}</b></div>${r[5]?`<p class="text-xs text-slate-400 break-words">${esc(r[5])}</p>`:''}</div>`}).join('')||empty('ไม่พบประวัติของชื่อนี้ใน Sheet')));
+V.debt=()=>{if(dbH)return dbHist();if(dbB)return dbBill();if(dbEd!==null)return dbForm();
+ const L=dbSum();if(dbLk!==null&&!L.some(x=>x.n===dbLk))dbLk=null;if(dbLk!==null)return dbOpen(L.findIndex(x=>x.n===dbLk),L);
+ const tot=L.reduce((t,x)=>t+(x.b>0?x.b:0),0),own=L.filter(x=>x.b>0).length;
+ return `<button class="btn w-full" data-a="dbnew">+ บันทึกรายการ</button><div class="grid grid-cols-2 gap-2"><button class="btn2" data-a="dbbill">🧾 แชร์บิล</button>${duress?'':'<button class="btn2" data-a="dbhist">☁️ ประวัติใน Sheet</button>'}</div>`
+ +`<div class="krcap"><span>💰 ล็อคเกอร์ลูกหนี้</span><span>ค้าง ${own} คน • ${dbFm(tot)}</span></div><div class="krbank">${L.map((x,i)=>krDoor(x.n,i,`${x.k} รายการ`,'dbopen',dbC,x.b>0?'ค้าง '+dbFm(x.b):'✅ ชำระครบ')).join('')}<button type="button" class="krdoor krnew" data-a="dbnew"><span>＋</span><b>ลูกหนี้ใหม่</b></button></div>`
+ +(L.length?'':empty('ยังไม่มีลูกหนี้ — กด “+ บันทึกรายการ” หรือ “แชร์บิล”'))+(duress?'':`<button type="button" class="chip" data-a="dbarch">📦 สำรองรายการที่ชำระครบเกิน 30 วันลง Sheet</button><p class="text-xs text-slate-500">ลูกหนี้ที่ชำระครบเกิน 1 เดือนจะถูกสำรองลง Google Sheet อัตโนมัติ แล้วลบออกจากเครื่องเพื่อให้แอปเบาและเร็ว (ดูย้อนหลังได้ที่ “ประวัติใน Sheet”)</p>`)};
+async function dbArchive(loud){
+ if(duress||!S)return;if(!S.set.api||!S.set.token){if(loud)toast('ตั้งค่า Google Sheets Backend ก่อน');return}if(dbBusy)return;
+ const cut=new Date(Date.now()-30*864e5).toLocaleDateString('sv-SE'),G=new Map(),rows=[];
+ dbl().forEach(r=>{let g=G.get(r.n);if(!g)G.set(r.n,g={b:0,d:'',R:[]});g.b+=(r.y==='L'?1:-1)*dbC100(r.a);if(r.d>g.d)g.d=r.d;g.R.push(r)});
+ G.forEach((g,n)=>{if(g.b===0&&g.d<cut&&rows.length+g.R.length<=1500)g.R.forEach(r=>rows.push([r.id,n,r.y,r.d,r.a,r.t||'']))});
+ if(!rows.length){if(loud)toast('ยังไม่มีรายการที่ชำระครบเกิน 1 เดือน');return}
+ dbBusy=1;try{const r=await(await fetch(S.set.api,{method:'POST',body:JSON.stringify({token:S.set.token,action:'debtarchive',rows})})).json();
+  if(!r.ok||r.n!==rows.length)throw new Error(r.error==='unknown action'?'ต้องวาง Code.gs v2.7.0 แล้ว Deploy → New version':(r.error||'ไม่สำเร็จ'));
+  if(!S)return;const ids=new Set(rows.map(x=>String(x[0])));S.debt=S.debt.filter(x=>!ids.has(String(x.id)));await save();toast('สำรอง '+rows.length+' รายการลง Google Sheet แล้ว');if(tab==='debt')R()}
+ catch(e){if(loud)toast('สำรองลูกหนี้ไม่สำเร็จ: '+e.message)}finally{dbBusy=0}}
+Object.assign(A,{
+ dbnew:()=>{dbEd=0;dbTy='L'},dbcancel:()=>{dbEd=null;dbB=0},dbedit:i=>{dbEd=+i},dbbill:()=>{dbB=1},dbmore:()=>{dbN+=30},dbhx:()=>{dbH=null},
+ dbopen:(i,e)=>{dbLk=e.dataset.c;dbAn=1;dbN=30;krTop=1},
+ dbty:(i,e)=>{dbTy=e.dataset.c;document.querySelectorAll('#dty .chip').forEach(b=>b.classList.toggle('on',b===e));$('#dfull').classList.toggle('hidden',dbTy!=='P');return 1},
+ dbfull:()=>{const n=dbNm(val('#dn'));if(!n)return toast('ใส่ชื่อลูกหนี้ก่อน')||1;const b=dbBal(n,dbEd);if(b<=0)return toast('ไม่มียอดค้างของ “'+n+'”')||1;$('#da').value=(b/100).toFixed(2);if(!val('#dt'))$('#dt').value='กลบหนี้ทั้งหมด';return 1},
+ dbsave:()=>{const y=document.querySelector('#dty .chip.on').dataset.c,n=dbNm(val('#dn')),a=dbAmt(val('#da')),d=val('#dd')||dbT(),t=val('#dt');
+  if(!n)return toast('ใส่ชื่อลูกหนี้ก่อน')||1;if(!a)return toast('ใส่ยอดเงินให้ถูกต้อง')||1;
+  if(y==='P'&&dbC100(a)>dbBal(n,dbEd)&&!confirm('ยอดรับชำระมากกว่ายอดค้างของ “'+n+'” ('+dbFm(Math.max(0,dbBal(n,dbEd)))+') — บันทึกต่อหรือไม่?'))return 1;
+  const o={y,n,d,a};if(t)o.t=t;if(dbEd){const r=by('debt',dbEd);for(const k of['y','n','d','a','t'])delete r[k];Object.assign(r,o)}else dbl().unshift({id:dbId(),...o});
+  dbLk=n;dbEd=null;dbAn=1;toast('บันทึกแล้ว')},
+ dbdel:i=>{const r=by('debt',i);if(!r)return;if(!confirm('ลบรายการ '+(r.y==='L'?'ให้กู้ ':'รับชำระ ')+dbFm(dbC100(r.a))+' ของ “'+r.n+'” ?'))return 1;rm('debt',i);dbEd=null;toast('ลบแล้ว')},
+ dbsettle:()=>{const n=dbLk,b=dbBal(n);if(b<=0)return;if(!confirm('รับชำระเต็มจำนวน '+dbFm(b)+' ของ “'+n+'” เพื่อกลบหนี้ทั้งหมด?'))return 1;dbl().unshift({id:dbId(),y:'P',n,d:dbT(),a:b/100,t:'กลบหนี้ทั้งหมด'});toast('กลบหนี้ทั้งหมดแล้ว')},
+ dbbm:(i,e)=>{const f=$('#dbf');f.dataset.m=e.dataset.c;f.classList.toggle('dbeq',e.dataset.c==='E');document.querySelectorAll('#bmd .chip').forEach(b=>b.classList.toggle('on',b===e));dbPrev();return 1},
+ dbpadd:()=>{$('#bps').insertAdjacentHTML('beforeend',dbPR());$('#bps').lastElementChild.querySelector('.bpn').focus();return 1},
+ dbprm:(i,e)=>{e.closest('.bpr').remove();dbPrev();return 1},
+ dbbsave:()=>{const r=dbCalc(),bn=val('#bn')||'แชร์บิล',d=val('#bd')||dbT();if(!r||!r.tot)return toast('ใส่ยอดรวมบิลก่อน')||1;if(r.err)return toast(r.err)||1;const M=new Map();r.P.filter(p=>p.n).forEach(p=>M.set(p.n,(M.get(p.n)||0)+p.c));if(!M.size)return toast('เพิ่มชื่อคนที่แชร์อย่างน้อย 1 คน')||1;
+  const t=('🧾 '+bn+' • บิล '+dbFm(r.tot)).slice(0,80);for(const[n,c]of M)dbl().unshift({id:dbId(),y:'L',n,d,a:c/100,t});dbB=0;dbLk=null;toast('บันทึกเข้าลูกหนี้ '+M.size+' คนแล้ว')},
+ dbarch:async()=>{await dbArchive(1);return 1},
+ dbhist:async()=>{if(!S.set.api)return toast('ตั้งค่า Google Sheets Backend ก่อน')||1;const n=(prompt('ชื่อลูกหนี้ที่ต้องการดูประวัติจาก Google Sheet',dbLk||'')||'').trim();if(!n)return 1;toast('กำลังดึงข้อมูล…');
+  try{const r=await gas({},'action=debtget&name='+encodeURIComponent(n));if(!Array.isArray(r.rows))throw new Error('ต้องวาง Code.gs v2.7.0 แล้ว Deploy → New version');dbH={n,rows:r.rows}}catch(e){toast(e.message);return 1}}});
+
+/* ---------- v2.29 เช็คลิสต์ในคลัง → สำรอง Google Sheet แล้วเคลียร์ ---------- */
+let ckBz=0;const ckTm=t=>t?new Date(t).toLocaleString('sv-SE').slice(0,16):'';
+async function ckArchive(loud){
+ if(duress||!S)return;if(!S.set.api||!S.set.token){if(loud)toast('ตั้งค่า Google Sheets Backend ก่อน');return}if(ckBz)return;
+ if(!S.arch.length){if(loud)toast('คลังว่างอยู่แล้ว');return}
+ ckBz=1;let n=0;try{for(let k=0;k<5&&S&&S.arch.length;k++){
+  const rows=S.arch.slice(0,1000).map(c=>[c.id,c.t||'',c.lv==='C'?'C':'N',ckTm(c.at||c.id),ckTm(c.dn),c.due||'']);
+  const r=await(await fetch(S.set.api,{method:'POST',body:JSON.stringify({token:S.set.token,action:'checkarchive',rows})})).json();
+  if(!r.ok||r.n!==rows.length)throw new Error(r.error==='unknown action'?'ต้องวาง Code.gs v2.7.1 แล้ว Deploy → New version':(r.error||'ไม่สำเร็จ'));
+  if(!S)return;const ids=new Set(rows.map(x=>String(x[0])));S.arch=S.arch.filter(c=>!ids.has(String(c.id)));n+=rows.length;await save()}
+  if(n){toast('สำรองเช็คลิสต์ '+n+' รายการลง Google Sheet และเคลียร์คลังแล้ว');if(tab==='check')R()}}
+ catch(e){if(loud)toast('สำรองเช็คลิสต์ไม่สำเร็จ: '+e.message)}finally{ckBz=0}}
+A.ckarch=async()=>{await ckArchive(1);return 1};
+['input','change'].forEach(v=>$('#view').addEventListener(v,e=>{if(tab==='debt'&&dbB&&e.target.closest('#dbf'))dbPrev()}));
 $('#view').addEventListener('scroll',()=>$('#up').classList.toggle('show',$('#view').scrollTop>300),{passive:true});$('#up').onclick=()=>$('#view').scrollTo({top:0,behavior:'smooth'});
-document.addEventListener('click',e=>{const sc=e.target.closest('[data-sc]');if(sc){const t=document.getElementById(sc.dataset.sc);t&&t.scrollIntoView({behavior:'smooth',block:'start'});return}const g=e.target.closest('[data-go]');if(g){e.preventDefault();tab=g.dataset.go;editing=null;nLk=null;nOrd=0;nClr=null;plG='ทั้งหมด';sLk=null;aEd=null;aLk=null;aOrd=0;aClr=null;ckEd=null;jEd=null;dEd=null;dLk=null;dOrd=0;dClr=null;pEd=null;plF=null;plSel=null;$('#q').value='';R();return}
+document.addEventListener('click',e=>{const sc=e.target.closest('[data-sc]');if(sc){const t=document.getElementById(sc.dataset.sc);t&&t.scrollIntoView({behavior:'smooth',block:'start'});return}const g=e.target.closest('[data-go]');if(g){e.preventDefault();tab=g.dataset.go;editing=null;nLk=null;nOrd=0;nClr=null;plG='ทั้งหมด';sLk=null;aEd=null;aLk=null;aOrd=0;aClr=null;ckEd=null;jEd=null;dEd=null;dLk=null;dOrd=0;dClr=null;pEd=null;plF=null;plSel=null;dbLk=null;dbEd=null;dbB=0;dbH=null;dbN=30;$('#q').value='';R();return}
   const el=e.target.closest('[data-a]');if(el&&el.type!=='checkbox'&&S)run(el)});
 
 document.addEventListener('mousedown',e=>{if(e.target.closest('.tb'))e.preventDefault()});

@@ -1,4 +1,4 @@
-// StealthKeep backend v2.6.1 – วางใน Google Apps Script แล้ว Deploy เป็น Web app (Execute as: Me, Access: Anyone)
+// StealthKeep backend v2.7.1 – วางใน Google Apps Script แล้ว Deploy เป็น Web app (Execute as: Me, Access: Anyone)
 // บัญชีที่ Deploy สคริปต์นี้ ต้องเปิดโฟลเดอร์รูปได้ (เป็นเจ้าของ หรือถูกแชร์ให้)
 // Token ไม่อยู่ในโค้ด: ตั้งที่ Project Settings (⚙️) → Script properties → Add script property → ชื่อ TOKEN ค่า = รหัสลับของคุณ
 const tok = () => PropertiesService.getScriptProperties().getProperty('TOKEN') || '';
@@ -160,13 +160,54 @@ function lhStatus(urls) {
   });
 }
 
+// ---- ลูกหนี้: สำรองรายการที่ชำระครบเกิน 1 เดือน ลงชีต Debts (id, ชื่อ, ประเภท L/P, วันที่, ยอด, หมายเหตุ, สำรองเมื่อ) — ไม่บันทึกซ้ำ id เดิม ----
+const dsh = () => { const s = SpreadsheetApp.getActiveSpreadsheet(); let t = s.getSheetByName('Debts'); if (!t) { t = s.insertSheet('Debts'); t.appendRow(['id', 'ชื่อลูกหนี้', 'ประเภท', 'วันที่', 'ยอดเงิน', 'หมายเหตุ', 'สำรองเมื่อ']); t.setFrozenRows(1); } return t; };
+function debtArchive(rows) {
+  rows = (Array.isArray(rows) ? rows : []).slice(0, 3000);
+  const t = dsh(), last = t.getLastRow(), have = {};
+  if (last > 1) t.getRange(2, 1, last - 1, 1).getValues().forEach(r => { have[String(r[0])] = 1; });
+  const now = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm');
+  const add = rows.filter(r => !have[String(r[0])]).map(r => [String(r[0]), String(r[1]), String(r[2]), String(r[3]), Number(r[4]), String(r[5] || ''), now]);
+  if (add.length) {
+    const at = t.getLastRow() + 1;
+    t.getRange(at, 1, add.length, 1).setNumberFormat('@');
+    t.getRange(at, 4, add.length, 1).setNumberFormat('@');
+    t.getRange(at, 1, add.length, 7).setValues(add);
+  }
+  return rows.length; // จำนวนรายการที่อยู่บนชีตแล้ว (ใหม่ + เคยสำรองไว้) — แอปลบจากเครื่องเมื่อเท่ากับที่ส่งมาเท่านั้น
+}
+function debtGet(name) {
+  const t = dsh(), last = t.getLastRow(), q = String(name || '').trim().toLowerCase();
+  if (last < 2 || !q) return [];
+  const z = Session.getScriptTimeZone();
+  return t.getRange(2, 1, last - 1, 6).getValues().filter(r => String(r[1]).toLowerCase() === q)
+    .map(r => [String(r[0]), String(r[1]), String(r[2]), r[3] instanceof Date ? Utilities.formatDate(r[3], z, 'yyyy-MM-dd') : String(r[3]), Number(r[4]), String(r[5])]).reverse().slice(0, 300);
+}
+
+// ---- เช็คลิสต์ในคลัง: สำรองลงชีต CheckArchive (id, ภารกิจ, ระดับ N/C, เพิ่มเมื่อ, เสร็จเมื่อ, กำหนด, สำรองเมื่อ) — ไม่บันทึกซ้ำ id เดิม ----
+function checkArchive(rows) {
+  rows = (Array.isArray(rows) ? rows : []).slice(0, 3000);
+  const s = SpreadsheetApp.getActiveSpreadsheet();
+  let t = s.getSheetByName('CheckArchive');
+  if (!t) { t = s.insertSheet('CheckArchive'); t.appendRow(['id', 'ภารกิจ', 'ระดับ', 'เพิ่มเมื่อ', 'เสร็จเมื่อ', 'กำหนด', 'สำรองเมื่อ']); t.setFrozenRows(1); }
+  const last = t.getLastRow(), have = {};
+  if (last > 1) t.getRange(2, 1, last - 1, 1).getValues().forEach(r => { have[String(r[0])] = 1; });
+  const now = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm');
+  const add = rows.filter(r => !have[String(r[0])]).map(r => [String(r[0]), String(r[1]), String(r[2]), String(r[3]), String(r[4]), String(r[5]), now]);
+  if (add.length) {
+    const at = t.getLastRow() + 1;
+    t.getRange(at, 1, add.length, 7).setNumberFormat('@').setValues(add);
+  }
+  return rows.length; // แอปลบจากคลังเมื่อเท่ากับที่ส่งมาเท่านั้น
+}
+
 function doGet(e) {
   const p = e.parameter;
   try {
     if (!tok() || p.token !== tok()) return out({ ok: false, error: 'bad token' });
     if (p.action === 'bklist') return out({ ok: true, files: bkList() });
     if (p.action === 'bkget') return out({ ok: true, content: bkGet(String(p.id || '')) });
-    if (p.action === 'ver') return out({ ok: true, ver: '2.6.1', drive: 1, lh: 1 }); // แอปใช้เช็คว่า Deploy โค้ดใหม่แล้ว ก่อนส่งไฟล์สำรองขึ้น Drive
+    if (p.action === 'ver') return out({ ok: true, ver: '2.7.1', drive: 1, lh: 1, debt: 1, ck: 1 }); // แอปใช้เช็คว่า Deploy โค้ดใหม่แล้ว ก่อนส่งไฟล์สำรองขึ้น Drive
     if (p.action === 'folder') { // รายชื่อรูป + (ถ้าไม่ส่ง noimg=1) รูปแรกที่ต้องแสดงมาในรอบเดียว
       const files = list(p.id);
       if (!files.length) return out({ ok: true, files: files });
@@ -174,6 +215,7 @@ function doGet(e) {
       const sid = files.some(f => f.id === p.show) ? p.show : files[0].id;
       return out({ ok: true, files: files, sid: sid, d: img(sid) });
     }
+    if (p.action === 'debtget') return out({ ok: true, rows: debtGet(p.name) });
     if (p.action === 'img') return out({ ok: true, d: img(p.id) });
     if (p.action === 'audio') { return out(Object.assign({ ok: true }, audio(p.id, p.o, p.l))); }
     if (p.action === 'audiolist') return out({ ok: true, files: audioList(p.id) });
@@ -186,6 +228,8 @@ function doPost(e) {
     const b = JSON.parse(e.postData.contents);
     if (!tok() || b.token !== tok()) return out({ ok: false, error: 'bad token' });
     if (b.action === 'drivebackup') return out(driveBackup(b));
+    if (b.action === 'debtarchive') return out({ ok: true, n: debtArchive(b.rows) });
+    if (b.action === 'checkarchive') return out({ ok: true, n: checkArchive(b.rows) });
     if (b.action === 'lhstatus') return out({ ok: true, res: lhStatus(b.urls) });
     if (b.action) return out({ ok: false, error: 'unknown action' }); // กันคำสั่งที่ไม่รู้จักไปเขียนทับข้อมูลบนชีต
     writeBlob(String(b.blob || '')); // เก็บเฉพาะข้อมูลที่เข้ารหัสแล้ว
