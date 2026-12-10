@@ -21,11 +21,12 @@ html,body{height:100%;background:var(--bg);color:var(--t2);font-family:Sarabun,s
 body{padding-top:env(safe-area-inset-top)}
 .krside{position:sticky;top:.5rem;flex:none;width:2.75rem}
 .krside .krexit{position:relative;top:0;display:block}
-.krbtns{display:flex;flex-direction:column;align-items:center;gap:.6rem;width:2.75rem}
-.krbtns>button{flex:none;position:relative;margin-top:0;box-sizing:border-box}
+.krbtns{display:flex;flex-direction:column;align-items:stretch;gap:.6rem;width:2.75rem;margin-top:1.1rem}
+.krbtns>button{flex:none;position:relative;margin:0;box-sizing:border-box}
+.krbtns>.krkey{width:2.75rem;margin:0 auto;padding:.9rem 0 .2rem}
 .krchg{display:flex;flex-direction:column;align-items:center;justify-content:center;width:2.75rem;height:3.9rem;margin-top:-1px;border:0;border-radius:0 0 10px 10px;color:#fff;font-size:.6rem;font-weight:800;line-height:1.1;background-color:var(--c);background-image:linear-gradient(165deg,rgba(255,255,255,.3),rgba(0,0,0,.4));box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);filter:drop-shadow(0 3px 5px rgba(0,0,0,.75));cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .krchg:active{transform:scale(.95)}
-.krkey{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:2.75rem;height:4.4rem;margin-top:.5rem;padding-top:.35rem;border:0;border-radius:10px;color:#fff;font-size:.55rem;font-weight:800;line-height:1.1;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(255,255,255,.1)),var(--c);box-shadow:inset 0 3px 7px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.18),0 1px 0 rgba(255,255,255,.12);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.krkey{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:2.75rem;height:4.4rem;margin-top:.5rem;padding-top:.35rem;border:0;border-radius:10px;color:#fff;font-size:.55rem;font-weight:800;line-height:1.1;text-align:center;background-color:var(--c);background-image:linear-gradient(180deg,rgba(0,0,0,.6),rgba(255,255,255,.12));box-shadow:inset 0 3px 7px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.18),0 1px 0 rgba(255,255,255,.12);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .krkh{position:absolute;top:.3rem;left:50%;width:1.2rem;height:.2rem;margin-left:-.6rem;border-radius:3px;background:#000;box-shadow:0 1px 0 rgba(255,255,255,.25)}
 .krkey:active{transform:scale(.95)}
 #dbmd .dbmv{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem}
@@ -343,7 +344,7 @@ body.lhon #up{margin-bottom:3.8rem}
 </div></dialog>
 
 <script>
-const VER='2.40.0',$=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder();
+const VER='2.41.0',$=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b64=b=>{const u=new Uint8Array(b);let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(t)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
